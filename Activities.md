@@ -1,3 +1,3 @@
 Requirements prioritization
 
-Vission Board
+Vision Board
