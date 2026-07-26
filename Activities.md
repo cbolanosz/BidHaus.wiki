@@ -9,7 +9,8 @@
 
 ## Requirements Prioritization
 
-Date: 2026-07-28 · Team: BidHaus
+Date: 2026-07-28 · Team: Only code
+
 Technique used: MoSCoW (Must / Should / Could / Won't have)
 
 | # | MoSCoW | Requirement |
