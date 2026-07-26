@@ -1,3 +1,1 @@
-## Requirement priorization
-
-## Vision Board
+## Product Vision Board
