@@ -1,7 +1,8 @@
 ## Product Vision Board
 
-<img width="1227" height="686" alt="Screenshot From 2026-07-26 16-35-46" src="https://github.com/user-attachments/assets/84df14ef-3de6-47be-b834-4f7ce752fe0b" />
-<img width="1227" height="686" alt="Screenshot From 2026-07-26 16-35-49" src="https://github.com/user-attachments/assets/9b10cada-84e7-4c51-b89b-64ec96b62d61" />
-<img width="1227" height="686" alt="Screenshot From 2026-07-26 16-35-51" src="https://github.com/user-attachments/assets/fb1c00cd-01da-4258-961d-4ffded34b573" />
-<img width="1227" height="686" alt="Screenshot From 2026-07-26 16-35-53" src="https://github.com/user-attachments/assets/1a38ea27-933e-456c-a807-f2c6da6a3901" />
-<img width="1227" height="686" alt="Screenshot From 2026-07-26 16-35-56" src="https://github.com/user-attachments/assets/8d8413b4-e29b-43fc-ad88-40487efe7d38" />
+<img width="1227" height="686" alt="Screenshot From 2026-07-26 16-43-25" src="https://github.com/user-attachments/assets/52a119e6-a349-4d4b-a2a7-6849d666c2c9" />
+<img width="1227" height="686" alt="Screenshot From 2026-07-26 16-43-28" src="https://github.com/user-attachments/assets/8f0c9bac-fb11-4678-8bd9-e58e4ecb965b" />
+<img width="1227" height="686" alt="Screenshot From 2026-07-26 16-43-30" src="https://github.com/user-attachments/assets/09715977-6a78-4bf0-b1cc-bc24056cf429" />
+<img width="1227" height="686" alt="Screenshot From 2026-07-26 16-43-32" src="https://github.com/user-attachments/assets/3fb3a293-7554-4fb9-a12a-cc0e91080761" />
+<img width="1227" height="686" alt="Screenshot From 2026-07-26 16-43-36" src="https://github.com/user-attachments/assets/69a577d9-86c9-45c9-8ebf-4ce14b21187e" />
+<img width="1227" height="686" alt="Screenshot From 2026-07-26 16-43-38" src="https://github.com/user-attachments/assets/7aeaff33-9d00-4183-99e8-05c6ccfc3071" />
