@@ -1,1 +1,1 @@
-Welcome to the bidhaus-project wiki!
+Welcome to the BidHaus wiki!
