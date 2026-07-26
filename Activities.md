@@ -9,7 +9,10 @@
 
 ## Requirements Prioritization
 
-| # | ID | Requirement |
+Date: 2026-07-28 · Team: BidHaus
+Technique used: MoSCoW (Must / Should / Could / Won't have)
+
+| # | MoSCoW | Requirement |
 |---|---|---|
 | 1 | M | THE BidHaus system SHALL PROVIDE a visitor WITH THE ABILITY TO create an account with email, password and full name, confirming the registration within 5 seconds
 | 2 | M | THE BidHaus system SHALL PROVIDE a registered user WITH THE ABILITY TO log in with email and password, granting access within 3 seconds
