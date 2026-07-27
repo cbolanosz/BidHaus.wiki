@@ -10,14 +10,10 @@
  
 ## Requirements Prioritization
  
-**Date:** 2026-07-28 · **Team:** Only code
-**Technique used:** MoSCoW (Must / Should / Could / Won't have)
-**Input:** BidHaus Product Vision Board (Product section)
-**Result:** 20 most relevant requirements — 12 Must, 8 Should
+**Date:** 2026-07-28 · **Team:** Only code  
+
+**Technique used:** MoSCoW (Must / Should / Could / Won't have)  
  
-**Criterion:** MoSCoW measures value, not technical dependency. A Must have is what makes the MVP demonstrable to a client — the auction cycle, the escrow that protects the payment and the verified-seller trust layer. Authentication plumbing is a prerequisite, but nobody adopts the platform because of its login screen, so it is not a Must.
- 
-**Effort distribution:** Must ≤ 60% · Should ≈ 20% · Could ≤ 20%
 **Sprint placement:** Must → sprints 1–3 · Should → sprints 2–4 · Could → sprint 4 if time allows
  
 | # | ID | MoSCoW | Requirement | Sprint |
