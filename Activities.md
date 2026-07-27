@@ -9,7 +9,7 @@
 
 ## Requirements Prioritisation (MoSCoW)  
 
- **Team:** Only code · **Date:** 2026-07-28  
+ **Team:** Only code · **Date:** 2026-07-27  
 
 **Technique used:** MoSCoW (Must have / Should have / Could have / Won't have this time).
  
