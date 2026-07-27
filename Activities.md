@@ -7,119 +7,99 @@
 <img width="1227" height="686" alt="Screenshot From 2026-07-26 16-43-36" src="https://github.com/user-attachments/assets/69a577d9-86c9-45c9-8ebf-4ce14b21187e" />
 <img width="1227" height="686" alt="Screenshot From 2026-07-26 16-43-38" src="https://github.com/user-attachments/assets/7aeaff33-9d00-4183-99e8-05c6ccfc3071" />
 
- 
-## Requirements Prioritization
- 
-**Date:** 2026-07-28 · **Team:** Only code  
+## Requirements Prioritisation (MoSCoW)  
 
-**Technique used:** MoSCoW (Must / Should / Could / Won't have)  
+ **Team:** Only code · **Date:** 2026-07-28  
+
+**Technique used:** MoSCoW (Must have / Should have / Could have / Won't have this time).
  
-**Sprint placement:** Must → sprints 1–3 · Should → sprints 2–4 · Could → sprint 4 if time allows
- 
-| # | ID | MoSCoW | Requirement | Sprint |
-|---|---|---|---|---|
-| 1 | R-08 | M | THE BidHaus system SHALL PROVIDE a registered seller WITH THE ABILITY TO publish an auction with title, description, condition, category, starting price and closing date WITHIN 5 seconds. | 1 |
-| 2 | R-09 | M | THE BidHaus system SHALL PROVIDE a seller WITH THE ABILITY TO upload BETWEEN 1 AND 8 photos of at most 5 MB each per auction WITHIN 10 seconds. | 1 |
-| 3 | R-10 | M | THE BidHaus system SHALL PROVIDE a user WITH THE ABILITY TO search auctions by category, price range, condition and seller rating WITHIN 3 seconds. | 1 |
-| 4 | R-12 | M | THE BidHaus system SHALL REGISTER a bid higher than the current highest bid and UPDATE the current price WITHIN 2 seconds. | 1 |
-| 5 | R-11 | M | THE BidHaus system SHALL DISPLAY THE complete bid history of an auction ordered from highest to lowest WITHIN 3 seconds. | 1 |
-| 6 | R-13 | M | AS SOON AS the closing date of an auction is reached THE BidHaus system SHALL CLOSE THE auction and MARK the highest bid as the winning bid WITHIN 30 seconds. | 1 |
-| 7 | R-14 | M | AFTER an auction closes THE BidHaus system SHALL BE ABLE TO SEND a result notification TOWARDS the email service of the winning bidder and the seller WITHIN 2 minutes. | 2 |
-| 8 | R-04 | M | THE BidHaus system SHALL PROVIDE a seller WITH THE ABILITY TO submit an identity document and a selfie for verification WITHIN 5 seconds. | 2 |
-| 9 | R-06 | M | THE BidHaus system SHALL DISPLAY THE verified-seller badge on EACH auction published by a verified seller WITHIN 2 seconds. | 2 |
-| 10 | R-17 | M | AFTER an auction closes THE BidHaus system SHALL RETAIN the winner's payment in an escrow account until the buyer confirms delivery WITHIN 10 seconds. | 3 |
-| 11 | R-18 | M | AFTER the buyer confirms reception of an item THE BidHaus system SHALL RELEASE THE retained funds TOWARDS the seller's account WITHIN 24 hours. | 3 |
-| 12 | R-22 | M | THE BidHaus system SHALL CALCULATE and DISPLAY a fraud-risk score between 0 and 100 for EACH published auction WITHIN 1 minute. | 3 |
-| 13 | R-01 | S | THE BidHaus system SHOULD PROVIDE a visitor WITH THE ABILITY TO create an account with email, password and full name WITHIN 5 seconds. | 2 |
-| 14 | R-02 | S | THE BidHaus system SHOULD PROVIDE a registered user WITH THE ABILITY TO log in with email and password WITHIN 3 seconds. | 2 |
-| 15 | R-26 | S | THE BidHaus system SHOULD STORE ALL THE user passwords hashed ACCORDING TO the OWASP password storage standard. | 2 |
-| 16 | R-05 | S | THE BidHaus system SHOULD PROVIDE an administrator WITH THE ABILITY TO approve or reject EACH identity verification request WITHIN 5 seconds. | 3 |
-| 17 | R-15 | S | THE BidHaus system SHOULD BE ABLE TO SEND an outbid notification TOWARDS the email service of the outbid bidder WITHIN 1 minute. | 3 |
-| 18 | R-21 | S | AS SOON AS the funds of an auction are released THE BidHaus system SHOULD DEDUCT THE platform commission from the seller's payment WITHIN 10 seconds. | 3 |
-| 19 | R-19 | S | THE BidHaus system SHOULD PROVIDE a buyer WITH THE ABILITY TO open a dispute and attach up to 5 evidence files WITHIN 10 seconds. | 4 |
-| 20 | R-20 | S | THE BidHaus system SHOULD PROVIDE an administrator WITH THE ABILITY TO resolve EACH open dispute by releasing the funds to the seller or refunding the buyer WITHIN 24 hours. | 4 |
- 
-### Not selected in the top 20
- 
-| ID | MoSCoW | Requirement | Sprint |
-|---|---|---|---|
-| R-16 | S | THE BidHaus system SHOULD PROVIDE a registered user WITH THE ABILITY TO consult ALL THE auctions they have published and ALL THE bids they have placed WITHIN 3 seconds. | 4 |
-| R-07 | S | AFTER a transaction is completed THE BidHaus system SHOULD PROVIDE EACH participant WITH THE ABILITY TO rate the counterpart from 1 to 5 stars WITHIN 3 seconds. | 4 |
-| R-03 | S | THE BidHaus system SHOULD PROVIDE a registered user WITH THE ABILITY TO reset their password through a recovery link sent to their email WITHIN 2 minutes. | 4 |
-| R-27 | S | WHILE at least 200 users are placing bids concurrently THE BidHaus system SHOULD REGISTER EACH bid WITHIN 2 seconds. | 4 |
-| R-23 | C | THE BidHaus system COULD DISPLAY THE fair-price range of an auctioned item calculated from the closing prices of the last 6 months in the same category and condition WITHIN 3 seconds. | 4 (if time) |
-| R-24 | C | THE BidHaus system COULD PROVIDE a verified seller WITH THE ABILITY TO consult a dashboard with sales, average rating, disputes and completion rate WITHIN 5 seconds. | 4 (if time) |
-| R-25 | C | THE BidHaus system COULD PROVIDE a bidder WITH THE ABILITY TO define a maximum amount for automatic proxy bidding WITHIN 2 seconds. | 4 (if time) |
- 
-### Won't have (this time)
- 
-| ID | Requirement | Reason |
+| ID | Functionality / Characteristic | Priority |
 |---|---|---|
-| R-W1 | THE BidHaus system WON'T PROVIDE a seller WITH THE ABILITY TO offer international shipping. | Outside the market segment defined in the Product Vision Board |
-| R-W2 | THE BidHaus system WON'T PROVIDE a user WITH THE ABILITY TO operate through a native mobile application. | The course requires a web application |
+| FR1 | Publish an auction. | Must |
+| FR2 | Upload photos for an auction. | Must |
+| FR3 | Search and filter auctions. | Must |
+| FR4 | Display the bid history of an auction. | Must |
+| FR5 | Place a bid. | Must |
+| FR6 | Close an auction automatically at its closing date. | Must |
+| FR7 | Notify the winner and the seller of the auction result. | Must |
+| FR8 | Notify a bidder when they are outbid. | Should |
+| FR9 | Consult own published auctions and placed bids. | Should |
+| FR10 | Retain the winner's payment in escrow. | Must |
+| FR11 | Release the escrow funds to the seller. | Must |
+| FR12 | Open a dispute with evidence files. | Should |
+| FR13 | Resolve a dispute. | Should |
+| FR14 | Deduct the platform commission. | Should |
+| FR15 | Submit identity documents for seller verification. | Must |
+| FR16 | Display the verified-seller badge. | Must |
+| FR17 | Approve or reject an identity-verification request. | Should |
+| FR18 | Rate the counterpart after a transaction. | Should |
+| FR19 | Calculate and display a fraud-risk score per auction. | Must |
+| FR20 | Display the fair-price range of an item. | Could |
+| FR21 | Display a seller reputation dashboard. | Could |
+| FR22 | Place automatic proxy bids up to a maximum. | Could |
+| FR23 | Sign-up. | Should |
+| FR24 | Log in. | Should |
+| FR25 | Reset a forgotten password. | Should |
+| FR26 | Offer international shipping. | Won't (now) |
+| FR27 | Operate through a native mobile application. | Won't (now) |
+| NFR1 | Store user passwords hashed. | Should |
+| NFR2 | Register bids within 2 s under concurrent load. | Should |
+ 
+**Totals:** 12 Must · 12 Should · 3 Could · 2 Won't (now).
  
 ---
----
  
-## Functional Requirements
+## Requirements Specification 
  
-**Date:** 2026-07-28 · **Team:** Only code
- 
-### Auctions and bidding
+### Functional requirements
  
 | ID | Requirement | Priority |
 |---|---|---|
-| R-08 | THE BidHaus system SHALL PROVIDE a registered seller WITH THE ABILITY TO publish an auction with title, description, condition, category, starting price and closing date WITHIN 5 seconds. | M |
-| R-09 | THE BidHaus system SHALL PROVIDE a seller WITH THE ABILITY TO upload BETWEEN 1 AND 8 photos of at most 5 MB each per auction WITHIN 10 seconds. | M |
-| R-10 | THE BidHaus system SHALL PROVIDE a user WITH THE ABILITY TO search auctions by category, price range, condition and seller rating WITHIN 3 seconds. | M |
-| R-11 | THE BidHaus system SHALL DISPLAY THE complete bid history of an auction ordered from highest to lowest WITHIN 3 seconds. | M |
-| R-12 | THE BidHaus system SHALL REGISTER a bid higher than the current highest bid and UPDATE the current price WITHIN 2 seconds. | M |
-| R-13 | AS SOON AS the closing date of an auction is reached THE BidHaus system SHALL CLOSE THE auction and MARK the highest bid as the winning bid WITHIN 30 seconds. | M |
-| R-14 | AFTER an auction closes THE BidHaus system SHALL BE ABLE TO SEND a result notification TOWARDS the email service of the winning bidder and the seller WITHIN 2 minutes. | M |
-| R-15 | THE BidHaus system SHOULD BE ABLE TO SEND an outbid notification TOWARDS the email service of the outbid bidder WITHIN 1 minute. | S |
-| R-16 | THE BidHaus system SHOULD PROVIDE a registered user WITH THE ABILITY TO consult ALL THE auctions they have published and ALL THE bids they have placed WITHIN 3 seconds. | S |
- 
-### Escrow and payments
- 
-| ID | Requirement | Priority |
-|---|---|---|
-| R-17 | AFTER an auction closes THE BidHaus system SHALL RETAIN the winner's payment in an escrow account until the buyer confirms delivery WITHIN 10 seconds. | M |
-| R-18 | AFTER the buyer confirms reception of an item THE BidHaus system SHALL RELEASE THE retained funds TOWARDS the seller's account WITHIN 24 hours. | M |
-| R-19 | THE BidHaus system SHOULD PROVIDE a buyer WITH THE ABILITY TO open a dispute and attach up to 5 evidence files WITHIN 10 seconds. | S |
-| R-20 | THE BidHaus system SHOULD PROVIDE an administrator WITH THE ABILITY TO resolve EACH open dispute by releasing the funds to the seller or refunding the buyer WITHIN 24 hours. | S |
-| R-21 | AS SOON AS the funds of an auction are released THE BidHaus system SHOULD DEDUCT THE platform commission from the seller's payment WITHIN 10 seconds. | S |
- 
-### Identity and trust
- 
-| ID | Requirement | Priority |
-|---|---|---|
-| R-04 | THE BidHaus system SHALL PROVIDE a seller WITH THE ABILITY TO submit an identity document and a selfie for verification WITHIN 5 seconds. | M |
-| R-06 | THE BidHaus system SHALL DISPLAY THE verified-seller badge on EACH auction published by a verified seller WITHIN 2 seconds. | M |
-| R-05 | THE BidHaus system SHOULD PROVIDE an administrator WITH THE ABILITY TO approve or reject EACH identity verification request WITHIN 5 seconds. | S |
-| R-07 | AFTER a transaction is completed THE BidHaus system SHOULD PROVIDE EACH participant WITH THE ABILITY TO rate the counterpart from 1 to 5 stars WITHIN 3 seconds. | S |
- 
-### Data analytics
- 
-| ID | Requirement | Priority |
-|---|---|---|
-| R-22 | THE BidHaus system SHALL CALCULATE and DISPLAY a fraud-risk score between 0 and 100 for EACH published auction WITHIN 1 minute. | M |
-| R-23 | THE BidHaus system COULD DISPLAY THE fair-price range of an auctioned item calculated from the closing prices of the last 6 months in the same category and condition WITHIN 3 seconds. | C |
-| R-24 | THE BidHaus system COULD PROVIDE a verified seller WITH THE ABILITY TO consult a dashboard with sales, average rating, disputes and completion rate WITHIN 5 seconds. | C |
-| R-25 | THE BidHaus system COULD PROVIDE a bidder WITH THE ABILITY TO define a maximum amount for automatic proxy bidding WITHIN 2 seconds. | C |
- 
-### Accounts
- 
-| ID | Requirement | Priority |
-|---|---|---|
-| R-01 | THE BidHaus system SHOULD PROVIDE a visitor WITH THE ABILITY TO create an account with email, password and full name WITHIN 5 seconds. | S |
-| R-02 | THE BidHaus system SHOULD PROVIDE a registered user WITH THE ABILITY TO log in with email and password WITHIN 3 seconds. | S |
-| R-03 | THE BidHaus system SHOULD PROVIDE a registered user WITH THE ABILITY TO reset their password through a recovery link sent to their email WITHIN 2 minutes. | S |
- 
-**Total functional requirements: 25**
+| FR1 | The BidHaus system shall provide a registered seller with the ability to publish an auction with title, description, condition, category, starting price and closing date within 5 seconds. | Must |
+| FR2 | The BidHaus system shall provide a seller with the ability to upload between 1 and 8 photos of at most 5 MB each per auction within 10 seconds. | Must |
+| FR3 | The BidHaus system shall provide a user with the ability to search auctions by category, price range, condition and seller rating within 3 seconds. | Must |
+| FR4 | The BidHaus system shall display the complete bid history of an auction, ordered from highest to lowest, within 3 seconds. | Must |
+| FR5 | The BidHaus system shall register a bid higher than the current highest bid and update the current price within 2 seconds. | Must |
+| FR6 | As soon as the closing date of an auction is reached, the BidHaus system shall close the auction and mark the highest bid as the winning bid within 30 seconds. | Must |
+| FR7 | After an auction closes, the BidHaus system shall be able to send a result notification towards the email service of the winning bidder and the seller within 2 minutes. | Must |
+| FR8 | The BidHaus system should be able to send an outbid notification towards the email service of the outbid bidder within 1 minute. | Should |
+| FR9 | The BidHaus system should provide a registered user with the ability to consult all the auctions they have published and all the bids they have placed within 3 seconds. | Should |
+| FR10 | After an auction closes, the BidHaus system shall retain the winner's payment in an escrow account until the buyer confirms delivery, within 10 seconds. | Must |
+| FR11 | After the buyer confirms reception of an item, the BidHaus system shall release the retained funds towards the seller's account within 24 hours. | Must |
+| FR12 | The BidHaus system should provide a buyer with the ability to open a dispute and attach up to 5 evidence files within 10 seconds. | Should |
+| FR13 | The BidHaus system should provide an administrator with the ability to resolve each open dispute by releasing the funds to the seller or refunding the buyer, within 24 hours. | Should |
+| FR14 | As soon as the funds of an auction are released, the BidHaus system should deduct the platform commission from the seller's payment within 10 seconds. | Should |
+| FR15 | The BidHaus system shall provide a seller with the ability to submit an identity document and a selfie for verification within 5 seconds. | Must |
+| FR16 | The BidHaus system shall display the verified-seller badge on each auction published by a verified seller within 2 seconds. | Must |
+| FR17 | The BidHaus system should provide an administrator with the ability to approve or reject each identity-verification request within 5 seconds. | Should |
+| FR18 | After a transaction is completed, the BidHaus system should provide each participant with the ability to rate the counterpart from 1 to 5 stars within 3 seconds. | Should |
+| FR19 | The BidHaus system shall calculate and display a fraud-risk score between 0 and 100 for each published auction within 1 minute. | Must |
+| FR20 | The BidHaus system could display the fair-price range of an auctioned item, calculated from the closing prices of the last 6 months in the same category and condition, within 3 seconds. | Could |
+| FR21 | The BidHaus system could provide a verified seller with the ability to consult a dashboard with sales, average rating, disputes and completion rate within 5 seconds. | Could |
+| FR22 | The BidHaus system could provide a bidder with the ability to define a maximum amount for automatic proxy bidding within 2 seconds. | Could |
+| FR23 | The BidHaus system should provide a visitor with the ability to create an account with email, password and full name within 5 seconds. | Should |
+| FR24 | The BidHaus system should provide a registered user with the ability to log in with email and password within 3 seconds. | Should |
+| FR25 | The BidHaus system should provide a registered user with the ability to reset their password through a recovery link sent to their email within 2 minutes. | Should |
+| FR26 | The BidHaus system won't provide a seller with the ability to offer international shipping. | Won't (now) |
+| FR27 | The BidHaus system won't provide a user with the ability to operate through a native mobile application. | Won't (now) |
  
 ### Non-functional requirements
  
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
-| R-26 | THE BidHaus system SHOULD STORE ALL THE user passwords hashed ACCORDING TO the OWASP password storage standard. | Security | S |
-| R-27 | WHILE at least 200 users are placing bids concurrently THE BidHaus system SHOULD REGISTER EACH bid WITHIN 2 seconds. | Performance | S |
+| NFR1 | The BidHaus system should store all the user passwords hashed according to the OWASP password storage standard. | Security | Should |
+| NFR2 | While at least 200 users are placing bids concurrently, the BidHaus system should register each bid within 2 seconds. | Performance | Should |
+ 
+---
+ 
+### 5 Sprint distribution
+ 
+Placement rule: Must → sprints 1–3 · Should → sprints 2–4 · Could → sprint 4 if time allows. Six requirements per sprint, balanced for a team of three.
+ 
+| Sprint | Requirements | Composition | What can be demonstrated |
+|---|---|---|---|
+| Sprint 1 | FR1, FR2, FR3, FR4, FR5, FR6 | 6 Must | The auction cycle end to end: publish with photos, browse, bid, see the bid history, automatic close. Users are seeded through the Django admin |
+| Sprint 2 | FR7, FR15, FR16, FR23, FR24, NFR1 | 3 Must + 3 Should | Real accounts, identity verification, verified-seller badge and result notifications |
+| Sprint 3 | FR10, FR11, FR19, FR17, FR8, FR14 | 3 Must + 3 Should | The escrow money flow, the fraud-risk score and the platform commission |
+| Sprint 4 | FR12, FR13, FR9, FR18, FR25, NFR2 | 6 Should | Disputes, personal activity area, reputation, account recovery and performance |
+| Sprint 4 (if time) | FR20, FR21, FR22 | 3 Could | Contingency — only if the sprint closes early |
