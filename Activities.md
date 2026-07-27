@@ -92,7 +92,7 @@
  
 ---
  
-### 5 Sprint distribution
+### Sprint distribution
  
 Placement rule: Must → sprints 1–3 · Should → sprints 2–4 · Could → sprint 4 if time allows. Six requirements per sprint, balanced for a team of three.
  
