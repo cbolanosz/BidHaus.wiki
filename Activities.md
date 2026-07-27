@@ -61,8 +61,6 @@
 ---
 ---
  
-# PAGE 2 — Functional Requirements
- 
 ## Functional Requirements
  
 **Date:** 2026-07-28 · **Team:** Only code
