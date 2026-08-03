@@ -1,5 +1,20 @@
-## Weekly meetings
+## Weeklys
 
 ### i. Weekly 1: 2026-07-27
+
+#### Cristian Bolaños
+What did you do last week?
+What are you going to do this week? 
+Are there any obstacles in the way?
+
+#### Juan Bedoya
+What did you do last week?
+What are you going to do this week? 
+Are there any obstacles in the way?
+
+#### Miguel Marín
+What did you do last week?
+What are you going to do this week? 
+Are there any obstacles in the way?
 
 <img width="1032" height="508" alt="923360ec-a448-4d46-8131-539d5b63001f" src="https://github.com/user-attachments/assets/089cfae7-49f3-481e-960a-68dc00957539" />
