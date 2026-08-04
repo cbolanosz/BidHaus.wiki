@@ -206,7 +206,7 @@ Do you know why most people never buy that second-hand phone, that watch, those 
 
 Every day someone transfers money to a stranger on a marketplace and receives nothing. No verification, no way to get the money back. And the honest seller pays for it too: nobody trusts them, so their items sell below what they're worth.
 
-Today's platforms don't solve this. Marketplaces let anyone list anything with no identity check. Auction sites show you a rating — after the money is already gone. Both put the entire risk on the buyer and call it a reputation system.
+Today's apps web don't solve this. Marketplaces let anyone list anything with no identity check. Auction sites show you a rating — after the money is already gone. Both put the entire risk on the buyer and call it a reputation system.
 
 That's where BidHaus is different.
 
