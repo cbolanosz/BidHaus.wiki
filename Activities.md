@@ -85,7 +85,7 @@
   </tr>
 </table>
 
-## Requirements Prioritisation (MoSCoW)  
+# Requirements Prioritisation (MoSCoW)  
 
  **Team:** Only code · **Date:** 2026-07-27  
 
@@ -127,7 +127,7 @@
  
 ---
  
-## Requirements Specification 
+# Requirements Specification 
  
 ### Functional requirements
  
