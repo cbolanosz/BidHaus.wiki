@@ -65,6 +65,15 @@ BidHaus is an online auction marketplace for second-hand, refurbished and collec
 ---
 
 #### 1.3 User Characteristics
+
+**Bidders.** Adults between 20 and 45 years old who already buy second-hand goods online through general marketplaces and social networks. Secondary or higher education, comfortable with e-commerce interfaces, but not necessarily with technical knowledge. Many of them have been defrauded before, or know someone who has, so they are distrustful and will abandon a purchase if the payment step is not clearly explained. They access mostly from mobile devices.
+ 
+**Sellers.** Individuals and small resellers who sell occasionally and have no established store or brand. Similar educational profile to bidders, with more experience publishing listings. They are willing to complete an identity verification if it results in more sales. They access from both desktop and mobile devices to publish and photograph items.
+ 
+**Administrators.** Members of the operating team. They have technical training in the platform and are responsible for approving identity verifications and resolving disputes. They access from desktop devices.
+ 
+**Accessibility.** No specialised knowledge is assumed for any role. Users with low vision are considered: the interface maintains a text contrast ratio of at least 4.5:1 and does not rely on colour alone to convey the state of an auction.  
+
 #### 1.4 Limitations
 
 ### 2. Specific Requirements
