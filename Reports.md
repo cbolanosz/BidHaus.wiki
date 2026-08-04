@@ -1,40 +1,40 @@
-## Weeklys
+# Weeklys
 
-### Weekly 1: 
+## Weekly 1: 
 
-#### Cristian Bolaños  
-
-* What did you do last week?
-* What are you going to do this week? 
-* Are there any obstacles in the way?
-
-#### Juan Bedoya  
+### Cristian Bolaños  
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-#### Miguel Marín  
+### Juan Bedoya  
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-### Weekly 2: 2026-07-27
-
-#### Cristian Bolaños  
+### Miguel Marín  
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-#### Juan Bedoya  
+## Weekly 2: 2026-07-27
+
+### Cristian Bolaños  
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-#### Miguel Marín  
+### Juan Bedoya  
+
+* What did you do last week?
+* What are you going to do this week? 
+* Are there any obstacles in the way?
+
+### Miguel Marín  
 
 * What did you do last week?
 * What are you going to do this week? 
@@ -42,21 +42,21 @@
 
 <img width="1032" height="508" alt="923360ec-a448-4d46-8131-539d5b63001f" src="https://github.com/user-attachments/assets/089cfae7-49f3-481e-960a-68dc00957539" />
 
-### Weekly 3: 
+## Weekly 3: 
 
-#### Cristian Bolaños  
-
-* What did you do last week?
-* What are you going to do this week? 
-* Are there any obstacles in the way?
-
-#### Juan Bedoya  
+### Cristian Bolaños  
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-#### Miguel Marín  
+### Juan Bedoya  
+
+* What did you do last week?
+* What are you going to do this week? 
+* Are there any obstacles in the way?
+
+### Miguel Marín  
 
 * What did you do last week?
 * What are you going to do this week? 
