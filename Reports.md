@@ -1,6 +1,6 @@
 # Weeklys
 
-## Weekly 1: 
+## Weekly 1 - 2026-07-20
 
 ##### Cristian Bolaños
 
@@ -20,7 +20,7 @@
 * What are you going to do this week? No, everything was done without any issues.
 * Are there any obstacles in the way? Define how the seller identity verification process will work to prevent fake accounts.
 
-## Weekly 2: 2026-07-27
+## Weekly 2 - 2026-07-27
 
 ##### Cristian Bolaños
 
