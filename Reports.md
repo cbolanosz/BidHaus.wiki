@@ -13,6 +13,8 @@ Outline the step-by-step rules for our buyer-first dispute resolution process.
 **Are there any obstacles in the way?**  
 No, everything went smoothly this week.
 
+---
+
 ### Juan Bedoya
 
 **What did you do last week?**  
@@ -23,6 +25,8 @@ Draft the initial features for the marketplace, such as seller badges and buyer 
 
 **Are there any obstacles in the way?**  
 I think the biggest trouble was trying to clearly separate our product features from traditional peer-to-peer auction sites.
+
+---
 
 ### Miguel Marín
 
