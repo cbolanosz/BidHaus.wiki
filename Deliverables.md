@@ -47,13 +47,20 @@ Because BidHaus is developed in an academic context, it does not process real mo
  
 #### 1.2 Product Functions
 
-BidHaus is an online auction marketplace for second-hand, refurbished and collectible goods, built around two guarantees: every seller is identity-verified, and every payment is protected by escrow.
+BidHaus is an online auction marketplace for second-hand, refurbished and collectible goods, built around two guarantees: every seller is identity-verified, and every payment is protected by escrow. Its major functions are grouped as follows.
  
-The product allows a verified seller to publish an auction with its photographs, description, condition, category, starting price and closing date. Any user can browse the catalogue, filter it and consult the complete bid history of an auction. A registered bidder can place bids, and the system keeps the current price updated and notifies a bidder when their bid is surpassed. When the closing date is reached the system closes the auction automatically, marks the winning bid and notifies both parties.
- 
-Once an auction closes, the payment of the winner is retained in an escrow account and is only released to the seller after the buyer confirms the reception of the item. If the item does not arrive as described, the buyer can open a dispute and attach evidence, and an administrator resolves it by releasing the funds or refunding the buyer. The platform deducts a commission from each completed sale.
- 
-To support trust, the system verifies the identity of sellers, displays a verified-seller badge on their auctions, and allows both parties to rate each other after a transaction. Using its own transaction data, the system also computes a fraud-risk score for every published auction, and may show a fair-price range and a reputation dashboard for sellers.
+| Function group | Summary |
+|---|---|
+| **Account management** | Creation of an account, log in, log out and recovery of a forgotten password. |
+| **Seller verification** | Submission of an identity document by a seller, approval or rejection by an administrator, and display of the verified-seller badge on the auctions of a verified seller. |
+| **Auction publication** | Creation of an auction with its title, description, condition, category, starting price, closing date and photographs. |
+| **Catalogue and search** | Browsing of the published auctions and filtering by category, price range, condition and seller rating. |
+| **Bidding** | Registration of bids over an auction, update of the current price, display of the bid history, automatic closing of the auction at its closing date and designation of the winning bid. |
+| **Notifications** | Delivery of the auction result to the winner and to the seller, and warning to a bidder whose bid has been surpassed. |
+| **Protected payment** | Retention of the payment of the winner in escrow, confirmation of reception by the buyer, release of the funds to the seller and deduction of the platform commission. |
+| **Dispute resolution** | Opening of a dispute with evidence files by the buyer and its resolution by an administrator, either releasing the funds or refunding the buyer. |
+| **Reputation** | Mutual rating between the participants of a completed transaction. |
+| **Data analytics** | Calculation and display of a fraud-risk score per auction, of a fair-price range per category, and of a reputation dashboard for the seller. |
 
 #### 1.3 User Characteristics
 #### 1.4 Limitations
