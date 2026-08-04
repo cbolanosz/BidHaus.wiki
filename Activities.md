@@ -84,16 +84,6 @@
     </td>
   </tr>
 </table>
- 
-**VISION**
- 
-Is a marketplace for people who buy second-hand, refurbished and collectible items in online auctions who have to risk fraud, fake listings, items that never ship and losing their money when they bid on private sellers nobody has verified. It is called BidHaus and is a web application that verifies every seller's identity, holds each payment in escrow until the buyer confirms the item arrived as described, and shows a data-driven risk indicator on every auction. Unlike general peer-to-peer auction sites, where anyone can list anything with no identity check and no payment protection, our marketplace only lets verified sellers publish, releases money only after buyer confirmation, and turns transaction data into a fraud-risk and fair-price signal the buyer can see before bidding.
- 
-| TARGET GROUP | NEEDS | PRODUCT | BUSINESS GOALS |
-|---|---|---|---|
-| **Market segment**<br>C2C online auctions for second-hand and collectible goods in Colombia, starting in Medellín. COP 200.000–8.000.000 per transaction.<br><br>**Bidders** — users, do not pay<br>Adults 20–45 who buy second-hand tech, sneakers, watches and collectibles online. Have been scammed or know someone who was.<br><br>**Private sellers** — users *and* customers<br>Individuals and small resellers with no store and no brand. They pay a commission per closed auction.<br><br>**Out of scope**<br>Established e-commerce, regulated categories, international shipping. | **Bidders — problem**<br>No reliable way to know whether a private seller is real before paying.<br><br>No objective reference for a fair price.<br><br>**Bidders — benefit**<br>Bid and pay with a verified seller, escrow, and a risk signal shown before bidding.<br><br>**Sellers — problem**<br>Buyers distrust them by default, so items sell below value.<br><br>**Sellers — benefit**<br>A verified badge and a public reputation to compete with stores. | Web application (Python + Django).<br><br>• Publish an auction with photographs<br>• Search and filter auctions<br>• Place a bid<br>• Display the bid history<br>• Automatic close and notification<br>• Identity verification<br>• Verified-seller badge<br>• Escrow: hold the payment<br>• Confirm reception, release funds<br>• Disputes<br>• Platform commission<br>• Fraud-risk score<br>• Fair-price range<br>• Seller reputation dashboard<br>• Sign-up, log in, ratings | • Fraud dispute rate under 1 %, published as the main differentiator.<br><br>• Revenue through a commission per closed auction.<br><br>• Enough verified sellers per active category.<br><br>• Repeat bidding: more auctions per bidder per month. |
- 
-</details>
 
 ## Requirements Prioritisation (MoSCoW)  
 
