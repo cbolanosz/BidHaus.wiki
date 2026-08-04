@@ -15,7 +15,8 @@ No, everything went smoothly this week.
 
 ### Juan Bedoya
 
-**What did you do last week?** Defined our target audience (buyers who fear scams and honest private sellers) and outlined the core product vision.
+**What did you do last week?**
+Defined our target audience (buyers who fear scams and honest private sellers) and outlined the core product vision.
 
 **What are you going to do this week?**
 Draft the initial features for the marketplace, such as seller badges and buyer ratings.
