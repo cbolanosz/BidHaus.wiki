@@ -200,8 +200,6 @@ Placement rule: Must → sprints 1–3 · Should → sprints 2–4 · Could → 
 
 # Elevator Spitch
 
-# BidHaus — Elevator Pitch
-
 Do you know why most people never buy that second-hand phone, that watch, those sneakers they found online? Not because of the price — because they don't know who is on the other side.
 
 Every day someone transfers money to a stranger on a marketplace and receives nothing. No verification, no way to get the money back. And the honest seller pays for it too: nobody trusts them, so their items sell below what they're worth.
