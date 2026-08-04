@@ -4,35 +4,35 @@
 
 ### Cristian Bolaños
 
-**What did you do last week?**
+**What did you do last week?**  
 Analyzed existing secure escrow tools to see how payments can be held safely until the buyer receives the item.
 
-**What are you going to do this week?**
+**What are you going to do this week?**  
 Outline the step-by-step rules for our buyer-first dispute resolution process.
 
-**Are there any obstacles in the way?**
+**Are there any obstacles in the way?**  
 No, everything went smoothly this week.
 
 ### Juan Bedoya
 
-**What did you do last week?**
+**What did you do last week?**  
 Defined our target audience (buyers who fear scams and honest private sellers) and outlined the core product vision.
 
-**What are you going to do this week?**
+**What are you going to do this week?**  
 Draft the initial features for the marketplace, such as seller badges and buyer ratings.
 
-**Are there any obstacles in the way?** 
+**Are there any obstacles in the way?**  
 I think the biggest trouble was trying to clearly separate our product features from traditional peer-to-peer auction sites.
 
 ### Miguel Marín
 
-**What did you do last week?**
+**What did you do last week?**  
 Researched how private auction fraud happens and identified the main security needs for our platform.
 
-**What are you going to do this week?**
+**What are you going to do this week?**  
 Define how the seller identity verification process will work to prevent fake accounts.
 
-**Are there any obstacles in the way?**
+**Are there any obstacles in the way?**  
 No, everything was done without any issues.
 
 ---
