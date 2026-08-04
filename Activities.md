@@ -1,6 +1,4 @@
-# Product Vision Board — BidHaus
- 
-**Team:** Only code · **Date:** 2026-08-04
+# Product Vision Board
  
 <table>
   <tr>
@@ -88,8 +86,6 @@
 </table>
 ---
  
-<details>
-<summary>Markdown fallback (if the HTML table does not render)</summary>
 **VISION**
  
 Is a marketplace for people who buy second-hand, refurbished and collectible items in online auctions who have to risk fraud, fake listings, items that never ship and losing their money when they bid on private sellers nobody has verified. It is called BidHaus and is a web application that verifies every seller's identity, holds each payment in escrow until the buyer confirms the item arrived as described, and shows a data-driven risk indicator on every auction. Unlike general peer-to-peer auction sites, where anyone can list anything with no identity check and no payment protection, our marketplace only lets verified sellers publish, releases money only after buyer confirmation, and turns transaction data into a fraud-risk and fair-price signal the buyer can see before bidding.
