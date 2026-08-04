@@ -44,6 +44,15 @@ Because BidHaus is developed in an academic context, it does not process real mo
 **h) Site adaptation requirements.** All environment-dependent values — path of the database file, SMTP credentials, currency, time zone and the commission percentage of the platform — are supplied through environment variables. The initial deployment targets Colombia: currency COP, time zone America/Bogotá, interface in Spanish.
  
 #### 1.2 Product functions
+
+BidHaus is an online auction marketplace for second-hand, refurbished and collectible goods, built around two guarantees: every seller is identity-verified, and every payment is protected by escrow.
+ 
+The product allows a verified seller to publish an auction with its photographs, description, condition, category, starting price and closing date. Any user can browse the catalogue, filter it and consult the complete bid history of an auction. A registered bidder can place bids, and the system keeps the current price updated and notifies a bidder when their bid is surpassed. When the closing date is reached the system closes the auction automatically, marks the winning bid and notifies both parties.
+ 
+Once an auction closes, the payment of the winner is retained in an escrow account and is only released to the seller after the buyer confirms the reception of the item. If the item does not arrive as described, the buyer can open a dispute and attach evidence, and an administrator resolves it by releasing the funds or refunding the buyer. The platform deducts a commission from each completed sale.
+ 
+To support trust, the system verifies the identity of sellers, displays a verified-seller badge on their auctions, and allows both parties to rate each other after a transaction. Using its own transaction data, the system also computes a fraud-risk score for every published auction, and may show a fair-price range and a reputation dashboard for sellers.
+
 #### 1.3 User characteristics
 #### 1.4 Limitations
 
