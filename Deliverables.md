@@ -62,6 +62,8 @@ BidHaus is an online auction marketplace for second-hand, refurbished and collec
 | **Reputation** | Mutual rating between the participants of a completed transaction. |
 | **Data analytics** | Calculation and display of a fraud-risk score per auction, of a fair-price range per category, and of a reputation dashboard for the seller. |
 
+---
+
 #### 1.3 User Characteristics
 #### 1.4 Limitations
 
