@@ -2,19 +2,19 @@
 
 ## Weekly 1: 
 
-#### Cristian Bolaños  
+##### Cristian Bolaños  
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-#### Juan Bedoya  
+##### Juan Bedoya  
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-#### Miguel Marín  
+##### Miguel Marín  
 
 * What did you do last week?
 * What are you going to do this week? 
@@ -22,19 +22,19 @@
 
 ## Weekly 2: 2026-07-27
 
-#### Cristian Bolaños  
+##### Cristian Bolaños  
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-#### Juan Bedoya  
+##### Juan Bedoya  
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-#### Miguel Marín  
+##### Miguel Marín  
 
 * What did you do last week?
 * What are you going to do this week? 
@@ -44,19 +44,19 @@
 
 ## Weekly 3: 
 
-#### Cristian Bolaños  
+##### Cristian Bolaños  
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-#### Juan Bedoya  
+##### Juan Bedoya  
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-#### Miguel Marín  
+##### Miguel Marín  
 
 * What did you do last week?
 * What are you going to do this week? 
