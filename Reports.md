@@ -17,8 +17,8 @@
 ##### Miguel Marín
 
 * What did you do last week? Researched how private auction fraud happens and identified the main security needs for our platform.
-* What are you going to do this week? No, everything was done without any issues.
-* Are there any obstacles in the way? Define how the seller identity verification process will work to prevent fake accounts.
+* What are you going to do this week? Define how the seller identity verification process will work to prevent fake accounts.
+* Are there any obstacles in the way? No, everything was done without any issues.
 
 ## Weekly 2 - 2026-07-27
 
