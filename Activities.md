@@ -199,3 +199,21 @@ Placement rule: Must → sprints 1–3 · Should → sprints 2–4 · Could → 
 | Sprint 4 (if time) | FR27, FR28, FR29 | 3 Could | Contingency — only if the sprint closes early |
 
 # Elevator Spitch
+
+Do you know why most people never buy that second-hand phone, that watch, that pair of sneakers they found online? Not because the price is wrong — because they don't know who is on the other side.
+
+Every day someone transfers money to a stranger on a marketplace or a WhatsApp group and receives nothing. No verification, no receipt, no way to get the money back. And the seller who is honest pays for it too: nobody trusts them, so their items get fewer bids and sell below what they're worth.
+
+Today's platforms don't solve this. General marketplaces let anyone list anything with no identity check. Auction sites show you a rating — after the money is already gone. Both put the entire risk on the buyer and call it a reputation system.
+
+That's where BidHaus is different.
+
+BidHaus is an online auction marketplace for second-hand and collectible goods, built on two guarantees. First: every seller is identity-verified before they can publish. Second: the winner's payment is held in escrow and released to the seller only after the buyer confirms the item arrived as described. If it doesn't, the money goes back.
+
+And there is a third thing nobody else does. Because every auction, every bid and every dispute passes through our platform, we turn that data into a fraud-risk score shown on the listing itself — before you bid, not after you've lost your money.
+
+We are building the MVP now: the full auction cycle, seller verification with the verified badge, escrow-protected payments, and the fraud-risk indicator.
+
+Our goal is a marketplace where the rate of transactions ending in fraud stays under one percent — and we intend to publish that number, because it is the whole product.
+
+BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
