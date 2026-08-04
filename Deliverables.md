@@ -42,6 +42,8 @@ Because BidHaus is developed in an academic context, it does not process real mo
 **g) Operations.** The application operates unattended. A scheduled process runs every minute to close the auctions whose closing date has been reached. Administrators intervene only to resolve identity verifications and disputes.
  
 **h) Site adaptation requirements.** All environment-dependent values — path of the database file, SMTP credentials, currency, time zone and the commission percentage of the platform — are supplied through environment variables. The initial deployment targets Colombia: currency COP, time zone America/Bogotá, interface in Spanish.
+
+---
  
 #### 1.2 Product functions
 
