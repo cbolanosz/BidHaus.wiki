@@ -182,7 +182,7 @@
 | ID | Requirement | Type | Priority |
 |---|---|---|---|
 | NFR1 | The BidHaus system should store all the user passwords hashed according to the OWASP password storage standard. | Security | Should |
-| NFR2 | While at least 200 users are placing bids concurrently, the BidHaus system should register each bid within 2 seconds. | Performance | Should |
+| NFR2 | While at least 20 users are placing bids concurrently, the BidHaus system should register each bid within 2 seconds. | Performance | Should |
  
 ---
  
