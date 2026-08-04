@@ -35,6 +35,8 @@ Define how the seller identity verification process will work to prevent fake ac
 **Are there any obstacles in the way?**
 No, everything was done without any issues.
 
+---
+
 ## Weekly 2 - 2026-07-27
 
 ### Cristian Bolaños
