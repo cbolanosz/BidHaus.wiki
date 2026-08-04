@@ -78,27 +78,21 @@ BidHaus is an online auction marketplace for second-hand, refurbished and collec
 
 #### 1.4 Limitations
 
-**a) Regulatory policies.** The identity documents of sellers are personal data under Colombian Law 1581 of 2012 (Habeas Data), which restricts their collection, storage and access. BidHaus does not collect or store card or bank data of any kind, so it falls outside the scope of PCI-DSS.
+**a) Regulatory policies.** The identity documents of sellers are personal data under Colombian Law 1581 of 2012 (Habeas Data), which restricts how they can be collected, stored and accessed. BidHaus does not collect card or bank data of any kind, so it falls outside the scope of PCI-DSS.
  
-**a.1) Academic context.** BidHaus is developed as a university project and is therefore not authorised to process real payments. The escrow is simulated: the amounts, their states and their transitions are recorded in the database of the application, but no money is transferred at any point. Consequently, the requirements that describe the retention, release and refund of funds are verified against the state of the simulated transaction and not against a real financial movement. The same applies to the verification of sellers, which is resolved by an administrator instead of an external identity provider.
+**b) Academic context.** BidHaus is a university project and is not authorised to process real payments. The escrow is simulated: amounts and states are recorded in the database, but no money is transferred. The verification of a seller is resolved by an administrator instead of an external identity provider.
  
-**b) Hardware limitations.** The application is deployed on a single standard server, without a high-availability cluster, and it uses SQLite as its database engine. SQLite serialises every write operation with a database-level lock: concurrent reads are supported, but concurrent bids — which are writes — are queued. This is the reason the performance requirement PR01 is stated for 20 concurrent bidders and not a larger figure, and the reason the bidding module must retry a bid when the database reports a lock instead of rejecting it.
+**c) Hardware and database.** The application runs on a single server with SQLite. SQLite serialises every write operation, so concurrent bids are queued. This is why the performance requirement is stated for 20 concurrent bidders and not a larger figure.
  
-**c) Interfaces to other applications.** The delivery of notifications depends on an external email service, so the corresponding requirements admit up to 2 minutes and not an immediate delivery. The release of funds admits up to 24 hours because, in a production deployment, it would be subject to the settlement times of a payment provider; the simulated implementation preserves that window so that the requirement remains valid when a real provider is integrated.
+**d) Dependency on the email service.** Notifications are delivered by an external email service, so the corresponding requirements admit up to 2 minutes and not an immediate delivery.
  
-**d) Parallel operation.** Several bidders may bid on the same auction simultaneously. The registration of a bid must be serialised for each auction, which constrains the design of the bidding module.
+**e) Control functions.** The closing of auctions depends on a scheduled process, so an exact closing at the second cannot be guaranteed. The requirement is stated with a tolerance of 30 seconds.
  
-**e) Audit functions.** Because a dispute is resolved from the history of the transaction and not from its current situation, the team cannot represent an escrow transaction as a single mutable state. Every transition has to be persisted as an immutable record, which rules out updating a status field in place and forces an append-only design for that part of the model.
+**f) Safety and security considerations.** Passwords cannot be stored in a recoverable form, which rules out any function that requires reading back an existing password. Access to identity documents is restricted to the administrator role.
  
-**f) Control functions.** The closing of auctions depends on a scheduled process, so the precision of the closing is bounded by the execution period of that process. The team cannot guarantee an exact closing at the second, and the requirement is therefore stated with a tolerance of 30 seconds.
+**g) Scope.** International shipping and a native mobile application are excluded from this version, as recorded in section 2.1.
  
-**g) Quality requirements.** The closing of an auction and the operations of the escrow cannot be lost, which prevents the team from resolving them with fire-and-forget background tasks. Any implementation must be re-executable without producing a duplicate effect, so that an interrupted process can be repeated safely. This constrains the design of the closing and of the release of funds more than that of the catalogue or the search.
- 
-**h) Criticality of the application.** Although this version does not move real money, the simulated escrow is the evidence a user would rely on in a real deployment. The team is therefore not free to reset, edit or recreate transaction records to fix an error, as it can do with catalogue data during development.
- 
-**i) Safety and security considerations.** Passwords cannot be stored in a recoverable form, which rules out any function that requires reading back an existing password, such as sending it by email or displaying it to an administrator. Access to identity documents is restricted to the administrator role, which prevents reusing the generic detail views of the application for that data.
- 
-**j) Scope limitations.** International shipping and a native mobile application are explicitly excluded from this version, as recorded in section 2.1.
+---
 
 ### 2. Specific Requirements
 #### 2.1 Functions
