@@ -2,19 +2,19 @@
 
 ## Weekly 1: 
 
-<h6>Cristian Bolaños</h6>
+$\small\color{black}\textbf{Cristian Bolaños}$
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-<h6 style="color: black;">Juan Bedoya</h6>  
+$\small\color{black}\textbf{Juan Bedoya}$
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-<h6 style="color: black;">Miguel Marín</h6>  
+$\small\color{black}\textbf{Miguel Marín}$
 
 * What did you do last week?
 * What are you going to do this week? 
@@ -22,19 +22,19 @@
 
 ## Weekly 2: 2026-07-27
 
-<h6 style="color: black;">Cristian Bolaños</h6>
+$\small\color{black}\textbf{Cristian Bolaños}$
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-<h6 style="color: black;">Juan Bedoya</h6>  
+$\small\color{black}\textbf{Juan Bedoya}$
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-<h6 style="color: black;">Miguel Marín</h6>  
+$\small\color{black}\textbf{Miguel Marín}$
  
 * What did you do last week?
 * What are you going to do this week? 
@@ -44,19 +44,19 @@
 
 ## Weekly 3: 
 
-<h6 style="color: black;">Cristian Bolaños</h6>
+$\small\color{black}\textbf{Cristian Bolaños}$
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-<h6 style="color: black;">Juan Bedoya</h6>  
+$\small\color{black}\textbf{Juan Bedoya}$
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-<h6 style="color: black;">Miguel Marín</h6>  
+$\small\color{black}\textbf{Miguel Marín}$
 
 * What did you do last week?
 * What are you going to do this week? 
