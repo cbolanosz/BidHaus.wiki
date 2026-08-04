@@ -76,6 +76,8 @@ BidHaus is an online auction marketplace for second-hand, refurbished and collec
 
 ---
 
+#### 1.4 Limitations
+
 **a) Regulatory policies.** The identity documents of sellers are personal data under Colombian Law 1581 of 2012 (Habeas Data), which restricts their collection, storage and access. BidHaus does not collect or store card or bank data of any kind, so it falls outside the scope of PCI-DSS.
  
 **a.1) Academic context.** BidHaus is developed as a university project and is therefore not authorised to process real payments. The escrow is simulated: the amounts, their states and their transitions are recorded in the database of the application, but no money is transferred at any point. Consequently, the requirements that describe the retention, release and refund of funds are verified against the state of the simulated transaction and not against a real financial movement. The same applies to the verification of sellers, which is resolved by an administrator instead of an external identity provider.
@@ -97,9 +99,6 @@ BidHaus is an online auction marketplace for second-hand, refurbished and collec
 **i) Safety and security considerations.** Passwords are never stored in a recoverable form. Access to identity documents is restricted to the administrator role.
  
 **j) Scope limitations.** International shipping and a native mobile application are explicitly excluded from this version, as recorded in section 2.1.
- 
-
-#### 1.4 Limitations
 
 ### 2. Specific Requirements
 #### 2.1 Functions
