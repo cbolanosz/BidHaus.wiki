@@ -2,7 +2,8 @@
 
 ## Weekly 1: 
 
-<h6 style="color: black;">Cristian Bolaños</h6>
+<h6 style="color: black !important;">Cristian Bolaños</h6>
+
 
 * What did you do last week?
 * What are you going to do this week? 
