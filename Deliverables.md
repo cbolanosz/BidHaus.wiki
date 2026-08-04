@@ -88,15 +88,15 @@ BidHaus is an online auction marketplace for second-hand, refurbished and collec
  
 **d) Parallel operation.** Several bidders may bid on the same auction simultaneously. The registration of a bid must be serialised for each auction, which constrains the design of the bidding module.
  
-**e) Audit functions.** Every change of state of an escrow transaction must be recorded with its timestamp, since it constitutes the evidence used to resolve a dispute.
+**e) Audit functions.** Because a dispute is resolved from the history of the transaction and not from its current situation, the team cannot represent an escrow transaction as a single mutable state. Every transition has to be persisted as an immutable record, which rules out updating a status field in place and forces an append-only design for that part of the model.
  
-**f) Control functions.** The closing of auctions depends on a scheduled process. The precision of the closing is therefore bounded by the execution period of that process.
+**f) Control functions.** The closing of auctions depends on a scheduled process, so the precision of the closing is bounded by the execution period of that process. The team cannot guarantee an exact closing at the second, and the requirement is therefore stated with a tolerance of 30 seconds.
  
-**g) Quality requirements.** The auction closing and the escrow operations cannot be lost: an auction that does not close, or a payment that is neither released nor refunded, directly damages the trust the product is built on.
+**g) Quality requirements.** The closing of an auction and the operations of the escrow cannot be lost, which prevents the team from resolving them with fire-and-forget background tasks. Any implementation must be re-executable without producing a duplicate effect, so that an interrupted process can be repeated safely. This constrains the design of the closing and of the release of funds more than that of the catalogue or the search.
  
-**h) Criticality of the application.** The application handles money belonging to third parties while it is retained in escrow. A failure in that flow has an economic and legal impact, unlike a failure in the catalogue or the search.
+**h) Criticality of the application.** Although this version does not move real money, the simulated escrow is the evidence a user would rely on in a real deployment. The team is therefore not free to reset, edit or recreate transaction records to fix an error, as it can do with catalogue data during development.
  
-**i) Safety and security considerations.** Passwords are never stored in a recoverable form. Access to identity documents is restricted to the administrator role.
+**i) Safety and security considerations.** Passwords cannot be stored in a recoverable form, which rules out any function that requires reading back an existing password, such as sending it by email or displaying it to an administrator. Access to identity documents is restricted to the administrator role, which prevents reusing the generic detail views of the application for that data.
  
 **j) Scope limitations.** International shipping and a native mobile application are explicitly excluded from this version, as recorded in section 2.1.
 
