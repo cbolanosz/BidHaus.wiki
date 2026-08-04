@@ -14,7 +14,7 @@ $\small\color{black}\textsf{\textbf{Juan Bedoya}}$
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-$\small\color{black}\textsf{\textbf{Miguel Marín}}$
+$\small\color{black}\textsf{\textbf{\text{Miguel Marín}}}$
 
 * What did you do last week?
 * What are you going to do this week? 
