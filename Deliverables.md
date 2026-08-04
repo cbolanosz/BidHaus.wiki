@@ -45,7 +45,7 @@ Because BidHaus is developed in an academic context, it does not process real mo
 
 ---
  
-#### 1.2 Product functions
+#### 1.2 Product Functions
 
 BidHaus is an online auction marketplace for second-hand, refurbished and collectible goods, built around two guarantees: every seller is identity-verified, and every payment is protected by escrow.
  
@@ -55,12 +55,12 @@ Once an auction closes, the payment of the winner is retained in an escrow accou
  
 To support trust, the system verifies the identity of sellers, displays a verified-seller badge on their auctions, and allows both parties to rate each other after a transaction. Using its own transaction data, the system also computes a fraud-risk score for every published auction, and may show a fair-price range and a reputation dashboard for sellers.
 
-#### 1.3 User characteristics
+#### 1.3 User Characteristics
 #### 1.4 Limitations
 
-### 2. Specific requirements
+### 2. Specific Requirements
 #### 2.1 Functions
-#### 2.2 Usability requirements
-#### 2.3 Logical database requirements
+#### 2.2 Usability Requirements
+#### 2.3 Logical Database Requirements
 
 ### 3. Video
