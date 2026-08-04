@@ -84,11 +84,9 @@
     </td>
   </tr>
 </table>
-
-# Requirements Prioritisation (MoSCoW)  
-
- **Team:** Only code · **Date:** 2026-07-27  
-
+# Requirements Prioritisation (MoSCoW)
+ 
+**Team:** Only code · **Date:** 2026-08-04
 **Technique used:** MoSCoW (Must have / Should have / Could have / Won't have this time).
  
 | ID | Functionality / Characteristic | Priority |
@@ -98,36 +96,44 @@
 | FR3 | Search and filter auctions. | Must |
 | FR4 | Display the bid history of an auction. | Must |
 | FR5 | Place a bid. | Must |
-| FR6 | Close an auction automatically at its closing date. | Must |
-| FR7 | Notify the winner and the seller of the auction result. | Must |
-| FR8 | Notify a bidder when they are outbid. | Should |
-| FR9 | Consult own published auctions and placed bids. | Should |
-| FR10 | Retain the winner's payment in escrow. | Must |
-| FR11 | Release the escrow funds to the seller. | Must |
-| FR12 | Open a dispute with evidence files. | Should |
-| FR13 | Resolve a dispute. | Should |
-| FR14 | Deduct the platform commission. | Should |
-| FR15 | Submit identity documents for seller verification. | Must |
-| FR16 | Display the verified-seller badge. | Must |
-| FR17 | Approve or reject an identity-verification request. | Should |
-| FR18 | Rate the counterpart after a transaction. | Should |
-| FR19 | Calculate and display a fraud-risk score per auction. | Must |
-| FR20 | Display the fair-price range of an item. | Could |
-| FR21 | Display a seller reputation dashboard. | Could |
-| FR22 | Place automatic proxy bids up to a maximum. | Could |
-| FR23 | Sign-up. | Should |
-| FR24 | Log in. | Should |
-| FR25 | Reset a forgotten password. | Should |
-| FR26 | Offer international shipping. | Won't (now) |
-| FR27 | Operate through a native mobile application. | Won't (now) |
+| FR6 | Update the current price of an auction. | Must |
+| FR7 | Close an auction automatically at its closing date. | Must |
+| FR8 | Mark the winning bid of a closed auction. | Must |
+| FR9 | Notify the winner of the auction result. | Should |
+| FR10 | Notify the seller of the auction result. | Should |
+| FR11 | Notify a bidder when they are outbid. | Should |
+| FR12 | Consult own published auctions. | Should |
+| FR13 | Consult own placed bids. | Should |
+| FR14 | Retain the winner's payment in escrow. | Must |
+| FR15 | Confirm the reception of an item. | Must |
+| FR16 | Release the escrow funds to the seller. | Must |
+| FR17 | Open a dispute. | Should |
+| FR18 | Attach evidence files to a dispute. | Should |
+| FR19 | Resolve a dispute. | Should |
+| FR20 | Deduct the platform commission. | Should |
+| FR21 | Submit identity documents for seller verification. | Must |
+| FR22 | Display the verified-seller badge. | Must |
+| FR23 | Approve or reject an identity-verification request. | Should |
+| FR24 | Rate the counterpart after a transaction. | Should |
+| FR25 | Calculate a fraud-risk score per auction. | Must |
+| FR26 | Display the fraud-risk score of an auction. | Must |
+| FR27 | Display the fair-price range of an item. | Could |
+| FR28 | Display a seller reputation dashboard. | Could |
+| FR29 | Place automatic proxy bids up to a maximum. | Could |
+| FR30 | Sign-up. | Should |
+| FR31 | Log in. | Should |
+| FR32 | Log out. | Should |
+| FR33 | Reset a forgotten password. | Should |
+| FR34 | Offer international shipping. | Won't (now) |
+| FR35 | Operate through a native mobile application. | Won't (now) |
 | NFR1 | Store user passwords hashed. | Should |
 | NFR2 | Register bids within 2 s under concurrent load. | Should |
  
-**Totals:** 12 Must · 12 Should · 3 Could · 2 Won't (now).
+**Totals:** 15 Must · 17 Should · 3 Could · 2 Won't (now).
  
 ---
  
-# Requirements Specification 
+# Requirements Specification
  
 ### Functional requirements
  
@@ -137,29 +143,37 @@
 | FR2 | The BidHaus system shall provide a seller with the ability to upload between 1 and 8 photos of at most 5 MB each per auction within 10 seconds. | Must |
 | FR3 | The BidHaus system shall provide a user with the ability to search auctions by category, price range, condition and seller rating within 3 seconds. | Must |
 | FR4 | The BidHaus system shall display the complete bid history of an auction, ordered from highest to lowest, within 3 seconds. | Must |
-| FR5 | The BidHaus system shall register a bid higher than the current highest bid and update the current price within 2 seconds. | Must |
-| FR6 | As soon as the closing date of an auction is reached, the BidHaus system shall close the auction and mark the highest bid as the winning bid within 30 seconds. | Must |
-| FR7 | After an auction closes, the BidHaus system shall be able to send a result notification towards the email service of the winning bidder and the seller within 2 minutes. | Must |
-| FR8 | The BidHaus system should be able to send an outbid notification towards the email service of the outbid bidder within 1 minute. | Should |
-| FR9 | The BidHaus system should provide a registered user with the ability to consult all the auctions they have published and all the bids they have placed within 3 seconds. | Should |
-| FR10 | After an auction closes, the BidHaus system shall retain the winner's payment in an escrow account until the buyer confirms delivery, within 10 seconds. | Must |
-| FR11 | After the buyer confirms reception of an item, the BidHaus system shall release the retained funds towards the seller's account within 24 hours. | Must |
-| FR12 | The BidHaus system should provide a buyer with the ability to open a dispute and attach up to 5 evidence files within 10 seconds. | Should |
-| FR13 | The BidHaus system should provide an administrator with the ability to resolve each open dispute by releasing the funds to the seller or refunding the buyer, within 24 hours. | Should |
-| FR14 | As soon as the funds of an auction are released, the BidHaus system should deduct the platform commission from the seller's payment within 10 seconds. | Should |
-| FR15 | The BidHaus system shall provide a seller with the ability to submit an identity document and a selfie for verification within 5 seconds. | Must |
-| FR16 | The BidHaus system shall display the verified-seller badge on each auction published by a verified seller within 2 seconds. | Must |
-| FR17 | The BidHaus system should provide an administrator with the ability to approve or reject each identity-verification request within 5 seconds. | Should |
-| FR18 | After a transaction is completed, the BidHaus system should provide each participant with the ability to rate the counterpart from 1 to 5 stars within 3 seconds. | Should |
-| FR19 | The BidHaus system shall calculate and display a fraud-risk score between 0 and 100 for each published auction within 1 minute. | Must |
-| FR20 | The BidHaus system could display the fair-price range of an auctioned item, calculated from the closing prices of the last 6 months in the same category and condition, within 3 seconds. | Could |
-| FR21 | The BidHaus system could provide a verified seller with the ability to consult a dashboard with sales, average rating, disputes and completion rate within 5 seconds. | Could |
-| FR22 | The BidHaus system could provide a bidder with the ability to define a maximum amount for automatic proxy bidding within 2 seconds. | Could |
-| FR23 | The BidHaus system should provide a visitor with the ability to create an account with email, password and full name within 5 seconds. | Should |
-| FR24 | The BidHaus system should provide a registered user with the ability to log in with email and password within 3 seconds. | Should |
-| FR25 | The BidHaus system should provide a registered user with the ability to reset their password through a recovery link sent to their email within 2 minutes. | Should |
-| FR26 | The BidHaus system won't provide a seller with the ability to offer international shipping. | Won't (now) |
-| FR27 | The BidHaus system won't provide a user with the ability to operate through a native mobile application. | Won't (now) |
+| FR5 | The BidHaus system shall provide a registered bidder with the ability to place a bid higher than the current highest bid of an auction within 2 seconds. | Must |
+| FR6 | After a bid is registered, the BidHaus system shall update the current price of the auction within 2 seconds. | Must |
+| FR7 | As soon as the closing date of an auction is reached, the BidHaus system shall close the auction within 30 seconds. | Must |
+| FR8 | After an auction closes, the BidHaus system shall mark the highest bid as the winning bid within 30 seconds. | Must |
+| FR9 | After an auction closes, the BidHaus system should be able to send a result notification towards the email service of the winning bidder within 2 minutes. | Should |
+| FR10 | After an auction closes, the BidHaus system should be able to send a result notification towards the email service of the seller within 2 minutes. | Should |
+| FR11 | The BidHaus system should be able to send an outbid notification towards the email service of the outbid bidder within 1 minute. | Should |
+| FR12 | The BidHaus system should provide a registered user with the ability to consult all the auctions they have published within 3 seconds. | Should |
+| FR13 | The BidHaus system should provide a registered user with the ability to consult all the bids they have placed within 3 seconds. | Should |
+| FR14 | After an auction closes, the BidHaus system shall retain the payment of the winning bidder in an escrow account within 10 seconds. | Must |
+| FR15 | The BidHaus system shall provide a buyer with the ability to confirm the reception of an item within 3 seconds. | Must |
+| FR16 | After the buyer confirms the reception of an item, the BidHaus system shall release the retained funds towards the account of the seller within 24 hours. | Must |
+| FR17 | The BidHaus system should provide a buyer with the ability to open a dispute for a completed transaction within 10 seconds. | Should |
+| FR18 | The BidHaus system should provide a buyer with the ability to attach up to 5 evidence files to an open dispute within 10 seconds. | Should |
+| FR19 | The BidHaus system should provide an administrator with the ability to resolve each open dispute within 24 hours. | Should |
+| FR20 | As soon as the funds of an auction are released, the BidHaus system should deduct the platform commission from the payment of the seller within 10 seconds. | Should |
+| FR21 | The BidHaus system shall provide a seller with the ability to submit an identity document for verification within 5 seconds. | Must |
+| FR22 | The BidHaus system shall display the verified-seller badge on each auction published by a verified seller within 2 seconds. | Must |
+| FR23 | The BidHaus system should provide an administrator with the ability to approve or reject each identity-verification request within 5 seconds. | Should |
+| FR24 | After a transaction is completed, the BidHaus system should provide each participant with the ability to rate the counterpart from 1 to 5 stars within 3 seconds. | Should |
+| FR25 | The BidHaus system shall calculate a fraud-risk score between 0 and 100 for each published auction within 1 minute. | Must |
+| FR26 | The BidHaus system shall display the fraud-risk score of an auction within 3 seconds. | Must |
+| FR27 | The BidHaus system could display the fair-price range of an auctioned item, calculated from the closing prices of the last 6 months in the same category and condition, within 3 seconds. | Could |
+| FR28 | The BidHaus system could provide a verified seller with the ability to consult a dashboard with sales, average rating, disputes and completion rate within 5 seconds. | Could |
+| FR29 | The BidHaus system could provide a bidder with the ability to define a maximum amount for automatic proxy bidding within 2 seconds. | Could |
+| FR30 | The BidHaus system should provide a visitor with the ability to create an account with email, password and full name within 5 seconds. | Should |
+| FR31 | The BidHaus system should provide a registered user with the ability to log in with email and password within 3 seconds. | Should |
+| FR32 | The BidHaus system should provide a registered user with the ability to log out within 2 seconds. | Should |
+| FR33 | The BidHaus system should provide a registered user with the ability to reset their password through a recovery link sent to their email within 2 minutes. | Should |
+| FR34 | The BidHaus system won't provide a seller with the ability to offer international shipping. | Won't (now) |
+| FR35 | The BidHaus system won't provide a user with the ability to operate through a native mobile application. | Won't (now) |
  
 ### Non-functional requirements
  
@@ -172,12 +186,12 @@
  
 ### Sprint distribution
  
-Placement rule: Must → sprints 1–3 · Should → sprints 2–4 · Could → sprint 4 if time allows. Six requirements per sprint, balanced for a team of three.
+Placement rule: Must → sprints 1–3 · Should → sprints 2–4 · Could → sprint 4 if time allows. Eight requirements per sprint, balanced for a team of three.
  
 | Sprint | Requirements | Composition | What can be demonstrated |
 |---|---|---|---|
-| Sprint 1 | FR1, FR2, FR3, FR4, FR5, FR6 | 6 Must | The auction cycle end to end: publish with photos, browse, bid, see the bid history, automatic close. Users are seeded through the Django admin |
-| Sprint 2 | FR7, FR15, FR16, FR23, FR24, NFR1 | 3 Must + 3 Should | Real accounts, identity verification, verified-seller badge and result notifications |
-| Sprint 3 | FR10, FR11, FR19, FR17, FR8, FR14 | 3 Must + 3 Should | The escrow money flow, the fraud-risk score and the platform commission |
-| Sprint 4 | FR12, FR13, FR9, FR18, FR25, NFR2 | 6 Should | Disputes, personal activity area, reputation, account recovery and performance |
-| Sprint 4 (if time) | FR20, FR21, FR22 | 3 Could | Contingency — only if the sprint closes early |
+| Sprint 1 | FR1, FR2, FR3, FR4, FR5, FR6, FR7, FR8 | 8 Must | The auction cycle end to end: publish with photos, browse, bid, see the bid history, automatic close and winning bid. Users are seeded through the Django admin |
+| Sprint 2 | FR21, FR22, FR30, FR31, FR32, FR9, FR10, FR11 | 2 Must + 6 Should | Identity verification, verified-seller badge, real accounts and the result and outbid notifications |
+| Sprint 3 | FR14, FR15, FR16, FR25, FR26, FR23, FR20, FR12 | 5 Must + 3 Should | The escrow money flow end to end, the fraud-risk score and the platform commission |
+| Sprint 4 | FR13, FR17, FR18, FR19, FR24, FR33, NFR1, NFR2 | 8 Should | Disputes, reputation, account recovery, password hashing and performance |
+| Sprint 4 (if time) | FR27, FR28, FR29 | 3 Could | Contingency — only if the sprint closes early |
