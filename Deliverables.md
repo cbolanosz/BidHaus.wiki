@@ -78,19 +78,33 @@ BidHaus is an online auction marketplace for second-hand, refurbished and collec
 
 #### 1.4 Limitations
 
-**a) Regulatory policies.** The identity documents of sellers are personal data under Colombian Law 1581 of 2012 (Habeas Data), which restricts how they can be collected, stored and accessed. BidHaus does not collect card or bank data of any kind, so it falls outside the scope of PCI-DSS.
+**1. Regulatory policies.**   
+
+The identity documents of sellers are personal data under Colombian Law 1581 of 2012 (Habeas Data), which restricts how they can be collected, stored and accessed. BidHaus does not collect card or bank data of any kind, so it falls outside the scope of PCI-DSS.
  
-**b) Academic context.** BidHaus is a university project and is not authorised to process real payments. The escrow is simulated: amounts and states are recorded in the database, but no money is transferred. The verification of a seller is resolved by an administrator instead of an external identity provider.
+**2. Academic context.**   
+
+BidHaus is a university project and is not authorised to process real payments. The escrow is simulated: amounts and states are recorded in the database, but no money is transferred. The verification of a seller is resolved by an administrator instead of an external identity provider.
  
-**c) Hardware and database.** The application runs on a single server with SQLite. SQLite serialises every write operation, so concurrent bids are queued. This is why the performance requirement is stated for 20 concurrent bidders and not a larger figure.
+**3. Hardware and database.**   
+
+The application runs on a single server with SQLite. SQLite serialises every write operation, so concurrent bids are queued. This is why the performance requirement is stated for 20 concurrent bidders and not a larger figure.
  
-**d) Dependency on the email service.** Notifications are delivered by an external email service, so the corresponding requirements admit up to 2 minutes and not an immediate delivery.
+**4. Dependency on the email service.**  
+
+Notifications are delivered by an external email service, so the corresponding requirements admit up to 2 minutes and not an immediate delivery.
  
-**e) Control functions.** The closing of auctions depends on a scheduled process, so an exact closing at the second cannot be guaranteed. The requirement is stated with a tolerance of 30 seconds.
+**5. Control functions.**   
+
+The closing of auctions depends on a scheduled process, so an exact closing at the second cannot be guaranteed. The requirement is stated with a tolerance of 30 seconds.
  
-**f) Safety and security considerations.** Passwords cannot be stored in a recoverable form, which rules out any function that requires reading back an existing password. Access to identity documents is restricted to the administrator role.
+**6. Safety and security considerations.**  
  
-**g) Scope.** International shipping and a native mobile application are excluded from this version, as recorded in section 2.1.
+Passwords cannot be stored in a recoverable form, which rules out any function that requires reading back an existing password. Access to identity documents is restricted to the administrator role.
+ 
+**7. Scope.**  
+ 
+International shipping and a native mobile application are excluded from this version, as recorded in section 2.1.
  
 ---
 
