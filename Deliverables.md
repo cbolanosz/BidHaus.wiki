@@ -3,7 +3,7 @@
 ## Project definition and Software Requirements Specification
 
 ### 1. Introduction
-#### 1.1 Product perspective  
+#### 1.1 Product Perspective  
 
 BidHaus is a self-contained web application. It is not a component of a larger system. Its domain — auctions, bids, seller verification and the escrow that protects each payment — is implemented entirely inside the application, over its own database. The only external system it exchanges data with is an email delivery service, used to notify the participants of an auction.
 
