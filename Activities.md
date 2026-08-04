@@ -85,10 +85,10 @@
   </tr>
 </table>
 
+Bidhaus wiki pages · MD
 # Requirements Prioritisation (MoSCoW)
  
-**Team:** Only code · **Date:** 2026-08-04    
-
+**Team:** Only code · **Date:** 2026-08-04
 **Technique used:** MoSCoW (Must have / Should have / Could have / Won't have this time).
  
 | ID | Functionality / Characteristic | Priority |
@@ -129,7 +129,7 @@
 | FR34 | Offer international shipping. | Won't (now) |
 | FR35 | Operate through a native mobile application. | Won't (now) |
 | NFR1 | Store user passwords hashed. | Should |
-| NFR2 | Register bids within 2 s under concurrent load. | Should |
+| NFR2 | Register bids within 2 s with 20 concurrent bidders. | Should |
  
 **Totals:** 15 Must · 17 Should · 3 Could · 2 Won't (now).
  
