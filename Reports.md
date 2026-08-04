@@ -2,19 +2,19 @@
 
 ## Weekly 1: 
 
-$\small\color{black}\textsf{\textbf{Cristian Bolaños}}$
+##### Cristian Bolaños
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-$\small\color{black}\textsf{\textbf{Juan Bedoya}}$
+##### Juan Bedoya
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-$\small\color{black}\textsf{\textbf{\text{Miguel Marín}}}$
+##### Miguel Marín
 
 * What did you do last week?
 * What are you going to do this week? 
@@ -22,19 +22,19 @@ $\small\color{black}\textsf{\textbf{\text{Miguel Marín}}}$
 
 ## Weekly 2: 2026-07-27
 
-$\small\color{black}\textsf{\textbf{Cristian Bolaños}}$
+##### Cristian Bolaños
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-$\small\color{black}\textsf{\textbf{Juan Bedoya}}$
+##### Juan Bedoya
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-$\small\color{black}\textsf{\textbf{Miguel Marín}}$
+##### Miguel Marín
  
 * What did you do last week?
 * What are you going to do this week? 
@@ -44,19 +44,19 @@ $\small\color{black}\textsf{\textbf{Miguel Marín}}$
 
 ## Weekly 3: 
 
-$\small\color{black}\textsf{\textbf{Cristian Bolaños}}$
+##### Cristian Bolaños
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-$\small\color{black}\textsf{\textbf{Juan Bedoya}}$
+##### Juan Bedoya
 
 * What did you do last week?
 * What are you going to do this week? 
 * Are there any obstacles in the way?
 
-$\small\color{black}\textsf{\textbf{Miguel Marín}}$
+##### Miguel Marín
 
 * What did you do last week?
 * What are you going to do this week? 
