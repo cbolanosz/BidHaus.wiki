@@ -197,3 +197,5 @@ Placement rule: Must → sprints 1–3 · Should → sprints 2–4 · Could → 
 | Sprint 3 | FR14, FR15, FR16, FR25, FR26, FR23, FR20, FR12 | 5 Must + 3 Should | The escrow money flow end to end, the fraud-risk score and the platform commission |
 | Sprint 4 | FR13, FR17, FR18, FR19, FR24, FR33, NFR1, NFR2 | 8 Should | Disputes, reputation, account recovery, password hashing and performance |
 | Sprint 4 (if time) | FR27, FR28, FR29 | 3 Could | Contingency — only if the sprint closes early |
+
+# Elevator Spitch
