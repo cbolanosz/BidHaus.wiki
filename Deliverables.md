@@ -74,6 +74,31 @@ BidHaus is an online auction marketplace for second-hand, refurbished and collec
  
 **Accessibility.** No specialised knowledge is assumed for any role. Users with low vision are considered: the interface maintains a text contrast ratio of at least 4.5:1 and does not rely on colour alone to convey the state of an auction.  
 
+---
+
+**a) Regulatory policies.** The identity documents of sellers are personal data under Colombian Law 1581 of 2012 (Habeas Data), which restricts their collection, storage and access. BidHaus does not collect or store card or bank data of any kind, so it falls outside the scope of PCI-DSS.
+ 
+**a.1) Academic context.** BidHaus is developed as a university project and is therefore not authorised to process real payments. The escrow is simulated: the amounts, their states and their transitions are recorded in the database of the application, but no money is transferred at any point. Consequently, the requirements that describe the retention, release and refund of funds are verified against the state of the simulated transaction and not against a real financial movement. The same applies to the verification of sellers, which is resolved by an administrator instead of an external identity provider.
+ 
+**b) Hardware limitations.** The application is deployed on a single standard server, without a high-availability cluster, and it uses SQLite as its database engine. SQLite serialises every write operation with a database-level lock: concurrent reads are supported, but concurrent bids — which are writes — are queued. This is the reason the performance requirement PR01 is stated for 20 concurrent bidders and not a larger figure, and the reason the bidding module must retry a bid when the database reports a lock instead of rejecting it.
+ 
+**c) Interfaces to other applications.** The delivery of notifications depends on an external email service, so the corresponding requirements admit up to 2 minutes and not an immediate delivery. The release of funds admits up to 24 hours because, in a production deployment, it would be subject to the settlement times of a payment provider; the simulated implementation preserves that window so that the requirement remains valid when a real provider is integrated.
+ 
+**d) Parallel operation.** Several bidders may bid on the same auction simultaneously. The registration of a bid must be serialised for each auction, which constrains the design of the bidding module.
+ 
+**e) Audit functions.** Every change of state of an escrow transaction must be recorded with its timestamp, since it constitutes the evidence used to resolve a dispute.
+ 
+**f) Control functions.** The closing of auctions depends on a scheduled process. The precision of the closing is therefore bounded by the execution period of that process.
+ 
+**g) Quality requirements.** The auction closing and the escrow operations cannot be lost: an auction that does not close, or a payment that is neither released nor refunded, directly damages the trust the product is built on.
+ 
+**h) Criticality of the application.** The application handles money belonging to third parties while it is retained in escrow. A failure in that flow has an economic and legal impact, unlike a failure in the catalogue or the search.
+ 
+**i) Safety and security considerations.** Passwords are never stored in a recoverable form. Access to identity documents is restricted to the administrator role.
+ 
+**j) Scope limitations.** International shipping and a native mobile application are explicitly excluded from this version, as recorded in section 2.1.
+ 
+
 #### 1.4 Limitations
 
 ### 2. Specific Requirements
