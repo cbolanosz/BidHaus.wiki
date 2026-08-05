@@ -111,109 +111,142 @@ International shipping and a native mobile application are excluded from this ve
 ### 2. Specific Requirements
 #### 2.1 Functions
 
-1. **FR01 M – Seller can publish an auction**
+1. **FR01 M – Seller can publish an auction**  
+
    The BidHaus system shall provide a registered seller with the ability to publish an auction with title, description, condition, category,starting price and closing date within 5 seconds. 
 
-2. **FR05 M – Bidder can place a bid**
+2. **FR05 M – Bidder can place a bid**  
+
    If a bidder submits an amount higher than the current highest bid, then the BidHaus system shall register the bid within 2 seconds.  
 
 3. **FR06 M – System updates the current price**
    After a bid is registered, the BidHaus system shall update the current price of the auction within 2 seconds.  
 
-4. **FR07 M – System closes an auction automatically**
+4. **FR07 M – System closes an auction automatically**  
+
    As soon as the closing date of an auction is reached, the BidHaus system shall close the auction within 30 seconds.  
 
-5. **FR08 M – System marks the winning bid**
+5. **FR08 M – System marks the winning bid**  
+
    After an auction closes, the BidHaus system shall mark the highest bid as the winning bid within 30 seconds.  
 
-6. **FR14 M – System retains the payment in escrow**
+6. **FR14 M – System retains the payment in escrow**  
+
    After an auction closes, the BidHaus system shall retain the payment of the winning bidder in an escrow account within 10 seconds.  
 
-7. **FR15 M – Buyer can confirm the reception of an item**
+7. **FR15 M – Buyer can confirm the reception of an item**  
+
    After the seller ships an item, the BidHaus system shall provide the buyer with the ability to confirm its reception within 3 seconds.  
 
-8. **FR16 M – System releases the escrow funds**
+8. **FR16 M – System releases the escrow funds**  
+
    After the buyer confirms the reception of an item, the BidHaus system shall release the retained funds towards the account of the seller within 24 hours.  
 
-9. **FR03 M – User can search and filter auctions**
+9. **FR03 M – User can search and filter auctions**  
+
    The BidHaus system shall provide a user with the ability to search auctions by category, price range, condition and seller rating within 3 seconds.  
 
-10. **FR04 M – User can view the bid history**
+10. **FR04 M – User can view the bid history**  
+
     While a user is on the auction detail page, the BidHaus system shall display the complete bid history ordered from highest to lowest within 3 seconds.  
 
-11. **FR02 M – Seller can upload auction photographs**
+11. **FR02 M – Seller can upload auction photographs**  
+
     After the seller creates an auction, the BidHaus system shall provide the seller with the ability to upload between 1 and 8 photographs of at most 5 MB each within 10 seconds.  
 
-12. **FR21 M – Seller can submit an identity document**
+12. **FR21 M – Seller can submit an identity document**  
+
     Before the seller publishes their first auction, the BidHaus system shall provide the seller with the ability to submit an identity document for verification within 5 seconds.  
 
-13. **FR22 M – System displays the verified-seller badge**
+13. **FR22 M – System displays the verified-seller badge**  
+
     While a user is viewing an auction of a verified seller, the BidHaus system shall display the verified-seller badge within 2 seconds.  
 
-14. **FR25 M – System calculates the fraud-risk score**
+14. **FR25 M – System calculates the fraud-risk score**  
+
     After an auction is published, the BidHaus system shall calculate a fraud-risk score between 0 and 100 for that auction within 1 minute.  
 
 15. **FR26 M – User can view the fraud-risk score**
     While a user is on the auction detail page, the BidHaus system shall display the fraud-risk score of the auction within 3 seconds.  
 
-16. **FR09 S – Winner receives the auction result**
+16. **FR09 S – Winner receives the auction result**  
+
     After an auction closes, the BidHaus system should be able to send a result notification towards the email service of the winning bidder within 2 minutes.  
 
-17. **FR10 S – Seller receives the auction result**
+17. **FR10 S – Seller receives the auction result**  
+
     After an auction closes, the BidHaus system should be able to send a result notification towards the email service of the seller within 2 minutes.  
 
-18. **FR30 S – Visitor can sign up**
+18. **FR30 S – Visitor can sign up**  
+
     Before the visitor places a bid, the BidHaus system should provide the visitor with the ability to create an account with email, password and full name within 5 seconds.  
 
-19. **FR31 S – User can log in**
+19. **FR31 S – User can log in**  
+
     Before the user accesses their account, the BidHaus system should provide the user with the ability to log in with email and password within 3 seconds.  
 
-20. **FR23 S – Administrator can approve or reject a verification**
+20. **FR23 S – Administrator can approve or reject a verification**  
+
     After a seller submits an identity document, the BidHaus system should provide an administrator with the ability to approve or reject the request within 5 seconds.  
 
-21. **FR11 S – Bidder is notified when outbid**
+21. **FR11 S – Bidder is notified when outbid**  
+
     If a bid surpasses the bid of another bidder, then the BidHaus system should be able to send an outbid notification towards the email service of that bidder within 1 minute.  
 
-22. **FR17 S – Buyer can open a dispute**
+22. **FR17 S – Buyer can open a dispute**  
+
     If the buyer does not receive the item as described, then the BidHaus system should provide the buyer with the ability to open a dispute within 10 seconds.  
 
-23. **FR18 S – Buyer can attach evidence to a dispute**
+23. **FR18 S – Buyer can attach evidence to a dispute**  
+
     After the buyer opens a dispute, the BidHaus system should provide the buyer with the ability to attach up to 5 evidence files within 10 seconds.  
 
-24. **FR19 S – Administrator can resolve a dispute**
+24. **FR19 S – Administrator can resolve a dispute**  
+
     After a dispute is opened, the BidHaus system should provide an administrator with the ability to resolve it within 24 hours.  
 
-25. **FR20 S – System deducts the platform commission**
+25. **FR20 S – System deducts the platform commission**  
+
     As soon as the funds of an auction are released, the BidHaus system should deduct the platform commission from the payment of the seller within 10 seconds.  
 
-26. **FR12 S – User can view own published auctions**
+26. **FR12 S – User can view own published auctions**  
+
 After the user has published an auction, the BidHaus system should provide the user with the ability to consult all the auctions they have published within 3 seconds.  
 
-27. **FR13 S – User can view own placed bids**
+27. **FR13 S – User can view own placed bids**  
+
     After the user has placed a bid, the BidHaus system should provide the user with the ability to consult all the bids they have placed within 3 seconds.  
 
-28. **FR24 S – Participants can rate the counterpart**
+28. **FR24 S – Participants can rate the counterpart**  
+
     After a transaction is completed, the BidHaus system should provide each participant with the ability to rate the counterpart from 1 to 5 stars within 3 seconds.  
 
-29. **FR32 S – User can log out**
+29. **FR32 S – User can log out**  
+
     After the user logs in, the BidHaus system should provide the user with the ability to log out within 2 seconds.  
 
 30. **FR33 S – User can reset a forgotten password**  
+
     If the user forgets their password, then the BidHaus system should provide the user with the ability to reset it through a recovery link sent to their email within 2 minutes.  
 
-31. **FR27 C – User can view the fair-price range**
+31. **FR27 C – User can view the fair-price range**  
+
     While a user is on the auction detail page, the BidHaus system could display the fair-price range of the item, calculated from the closing prices of the last 6 months in the same category and condition, within 3 seconds.  
 
-32. **FR28 C – Seller can view a reputation dashboard**
+32. **FR28 C – Seller can view a reputation dashboard**  
+
     After the seller completes their first sale, the BidHaus system could provide the seller with the ability to consult a dashboard with sales, average rating, disputes and completion rate within 5 seconds.  
 
-33. **FR29 C – Bidder can define automatic proxy bidding**
+33. **FR29 C – Bidder can define automatic proxy bidding**  
+
     While an auction is open, the BidHaus system could provide a bidder with the ability to define a maximum amount for automatic proxy bidding within 2 seconds.  
 
-34. **FR34 W – International shipping is not offered**
+34. **FR34 W – International shipping is not offered**  
+
     The BidHaus system won't provide a seller with the ability to offer international shipping.  
 
-35. **FR35 W – Native mobile application is not provided**
+35. **FR35 W – Native mobile application is not provided**  
+
     The BidHaus system won't provide a user with the ability to operate through a native mobile application.
  
 ---
