@@ -252,6 +252,75 @@ After the user has published an auction, the BidHaus system should provide the u
 ---
 
 #### 2.2 Usability Requirements
+
+Usability in BidHaus is defined as the degree to which users can effectively, efficiently and confidently complete the actions of publishing, finding, bidding on and paying for an item, in a context where the buyer does not know and does not trust the counterpart.
+ 
+1. **UR01 – Learnability (First Auction Publication)**
+
+   After first accessing the platform, a seller shall be able to complete the publication of an auction without external assistance.
+
+   **Metric:** The publication flow requires no more than 5 screens or form sections, from the start of the publication to the confirmation.
+
+   **Verification:** Inspection of the publication flow, counting the steps from the catalogue to the confirmation screen.
+
+2. **UR02 – Efficiency (Bid Placement)**
+
+   While a user is on the auction detail page, the BidHaus system shall provide the bidder with the ability to place a bid in at most 2 clicks.
+
+   **Metric:** Number of clicks from the auction detail page to the confirmation of the bid ≤ 2.
+
+   **Verification:** Walkthrough of the bidding flow, counting the clicks.
+
+3. **UR03 – Feedback (Escrow State Visibility)**
+
+   While a transaction is in progress, the BidHaus system shall display its escrow state within 3 seconds.
+
+   **Metric:** The four states of the escrow — held, released, refunded and in dispute — are visible on the transaction page in 100 % of the cases.
+
+   **Verification:** Inspection of the transaction page in each of the four states.
+
+4. **UR04 – Error Recovery**
+
+   If a user submits a form with an invalid value, then the BidHaus system shall display an error message in Spanish indicating the field that caused it within 2 seconds.
+
+   **Metric:** 100 % of the validation messages identify the field and describe the correction required.
+
+   **Verification:** Test of each form of the application with invalid values, checking the message displayed.
+
+5. **UR05 – Accessibility (Colour Contrast)**
+
+   The BidHaus system shall display all the text content with a contrast ratio of at least 4.5:1 according to WCAG 2.1 level AA.
+
+   **Metric:** Contrast ratio ≥ 4.5:1 in 100 % of the text elements.
+
+   **Verification:** Automated analysis of each page with a WCAG contrast checking tool.
+
+6. **UR06 – Adaptability (Device Support)**
+
+   The BidHaus system shall display each page correctly in viewports between 360 and 1920 pixels wide.
+
+   **Metric:** No horizontal scrolling and no overlapping elements at 360, 768, 1024 and 1920 pixels of width.
+
+   **Verification:** Inspection of every page in the browser developer tools at the four widths.
+
+7. **UR07 – Findability (Catalogue Navigation)**
+
+   The BidHaus system should provide a user with the ability to reach an auction of a given category from the home page in at most 3 interactions.
+
+   **Metric:** Number of interactions from the home page to the auction detail ≤ 3.
+
+   **Verification:** Walkthrough of the catalogue for three different categories, counting the interactions.
+
+8. **UR08 – Efficiency (Auction Monitoring)**
+
+   While an auction is open, the BidHaus system should display its current price, its remaining time and its bid history on a single page.
+
+   **Metric:** The three elements are visible without navigating to another page.
+
+   **Verification:** Inspection of the auction detail page.
+
+---
+
 #### 2.3 Logical Database Requirements
 
 ### 3. Video
