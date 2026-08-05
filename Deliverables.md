@@ -323,4 +323,114 @@ Usability in BidHaus is defined as the degree to which users can effectively, ef
 
 #### 2.3 Logical Database Requirements
 
+### 2.3 Logical Database Requirements
+
+1. **DBR01 – User Entity Storage**
+
+   The BidHaus system shall store for each user: unique email address, hashed password, full name, role, verification state and account creation date.
+   **Type of information:** Identity and configuration data
+   **Frequency of use:** Accessed on every login and on every page that identifies the user
+   **Integrity constraint:** The email address shall be unique
+   **Access:** The hashed password shall not be readable by any role
+   **Retention:** Stored until account deletion
+
+2. **DBR02 – Auction Entity Storage**
+
+   The BidHaus system shall store for each auction: a unique auction identifier, seller reference, category reference, title, description, condition, starting price, current price, closing date, state and winning bid reference.
+   **Type of information:** Catalogue and transactional data
+   **Frequency of use:** Read on every catalogue and auction detail request; the current price is written on every bid
+   **Integrity constraint:** Each auction shall reference an existing seller, and its closing date shall be later than its publication date
+   **Access:** Readable by any user; writable only by its seller while the auction is open
+   **Retention:** Stored for at least 5 years after the auction closes
+
+3. **DBR03 – Auction Photograph Storage**
+
+   The BidHaus system shall store for each auction between 1 and 8 photographs, each one with its auction reference, its file reference and its display order.
+   **Type of information:** User-generated media
+   **Frequency of use:** Accessed whenever an auction is displayed
+   **Integrity constraint:** Each published auction shall have at least 1 and at most 8 photographs, and no photograph shall exceed 5 MB
+   **Access:** Readable by any user; writable only by the seller of the auction
+   **Retention:** Stored while its auction is stored
+
+4. **DBR04 – Bid Entity Storage**
+
+   The BidHaus system shall store for each bid: a unique bid identifier, auction reference, bidder reference, amount and timestamp.
+   **Type of information:** Transactional data
+   **Frequency of use:** Written on every bid, concentrated in the final minutes before an auction closes; read on every auction detail request
+   **Integrity constraint:** The amount shall be higher than the current price of its auction at the moment of the registration, and the bidder shall not be the seller of that auction
+   **Access:** Readable by any user; not modifiable nor deletable by any role once registered
+   **Retention:** Stored for at least 5 years together with its auction
+
+5. **DBR05 – Escrow Transaction Storage**
+
+   The BidHaus system shall store for each closed auction one escrow transaction with: auction reference, buyer reference, seller reference, amount, commission, current state and creation timestamp.
+   **Type of information:** Simulated financial data
+   **Frequency of use:** Accessed whenever a buyer or a seller consults the state of a completed transaction
+   **Integrity constraint:** Each auction shall originate at most one escrow transaction, and its state shall be one of held, released, refunded or in dispute
+   **Access:** Restricted to its buyer, its seller and the administrator role
+   **Retention:** Stored for at least 5 years after the transaction is closed
+
+6. **DBR06 – Escrow State Change Records**
+
+   The BidHaus system shall store for each change of state of an escrow transaction: the transaction reference, the previous state, the new state, the actor who caused it and the timestamp.
+   **Type of information:** Audit data
+   **Frequency of use:** Written on every transition of a transaction; read whenever a dispute is resolved
+   **Integrity constraint:** A state change record shall not be modified nor deleted once created
+   **Access:** Readable by the participants of the transaction and by the administrator role
+   **Retention:** Stored for at least 5 years together with its transaction
+
+7. **DBR07 – Dispute and Evidence Storage**
+
+   The BidHaus system shall store for each dispute: the escrow transaction reference, the buyer who opened it, its description, its state, its resolution and up to 5 evidence files.
+   **Type of information:** Conflict resolution data
+   **Frequency of use:** Accessed when the buyer follows the dispute and when an administrator resolves it
+   **Integrity constraint:** Each escrow transaction shall originate at most one dispute, and each dispute shall reference an existing transaction
+   **Access:** Restricted to its buyer, its seller and the administrator role
+   **Retention:** Stored for at least 5 years after the dispute is resolved
+
+8. **DBR08 – Seller Verification Request Storage**
+
+   The BidHaus system shall store for each verification request: the seller reference, the identity document, its state, the administrator who resolved it and the resolution timestamp.
+   **Type of information:** Personal data subject to Colombian Law 1581 of 2012
+   **Frequency of use:** Written when a seller submits a document; read when an administrator resolves the request
+   **Integrity constraint:** A seller shall have at most one verification request in a pending state
+   **Access:** The identity document shall be readable only by the administrator role
+   **Retention:** The identity document shall be deleted once the request is resolved; only the result of the verification is retained while the account exists
+
+9. **DBR09 – Rating Records**
+
+   The BidHaus system shall store for each completed transaction up to two ratings, each one with the rater reference, the rated user reference, the score and the timestamp.
+   **Type of information:** Reputation data
+   **Frequency of use:** Accessed whenever a seller profile or an auction is displayed
+   **Integrity constraint:** The score shall be an integer between 1 and 5, a user shall not rate themselves, and each participant shall rate at most once per transaction
+   **Access:** Readable by any user; writable only by the participants of the transaction
+   **Retention:** Maintained while the rated account exists
+
+10. **DBR10 – Fraud-Risk Score Records**
+
+    The BidHaus system shall store for each published auction its fraud-risk score, the date of its calculation and the factors that produced it.
+    **Type of information:** Analytical data derived from the transaction history
+    **Frequency of use:** Written when an auction is published and recalculated periodically; read on every auction detail request
+    **Integrity constraint:** The score shall be an integer between 0 and 100
+    **Access:** Readable by any user
+    **Retention:** Stored while its auction is stored
+
+#### Data entities and their relationships
+```
+
+User ──1:N──► Auction ──1:N──► Bid ◄──N:1── User
+ │                │
+ │                ├──1:N──► Photograph               
+ │                ├──N:1──► Category
+ │                ├──1:1──► FraudRiskScore
+ │                └──1:1──► EscrowTransaction ──1:N──► StateChange
+ │                                   │
+ │                                   └──1:0..1──► Dispute ──1:N──► Evidence   
+ │
+ ├──1:0..1──► VerificationRequest
+ └──1:N────► Rating                                  
+```
+
+---
+
 ### 3. Video
