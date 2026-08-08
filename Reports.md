@@ -80,7 +80,7 @@ Write and organize the requirements for the identity verification and security f
 **Are there any obstacles in the way?**  
 No major obstacles. The main challenge was making the security requirements clear and simple enough to understand.
 
-## Weekly 3 - 2026-07-27
+## Weekly 3 - 2026-08-01
 
 ## Cristian Bolaños
 
