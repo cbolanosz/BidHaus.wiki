@@ -122,7 +122,7 @@ We had some minor configuration issues while setting up Django, but they were re
 # Retrospectives
 ## Retrospective Sprint 1 - 2026/08/07
  
-### What should we continue to do?
+What should we continue to do?
  
 - **Writing every requirement with the specification template from the first draft.** It forced
   us to state a measurable validation criterion for each one, and that removed most of the
@@ -134,7 +134,7 @@ We had some minor configuration issues while setting up Django, but they were re
 - **Recording each class activity in the Wiki on the same day it is done**, while the decisions
   are still fresh.
 
-### What should we start doing?
+What should we start doing?
  
 - **Prioritising by value and not by technical dependency.** Our first prioritisation placed
   sign-up, log in and password hashing as Must have because the system cannot work without
@@ -149,7 +149,7 @@ We had some minor configuration issues while setting up Django, but they were re
 - **Assigning a responsible member and an iteration to every issue at the moment it is
   created**, instead of leaving drafts to be completed later.  
 
-### What should we stop doing?
+What should we stop doing?
  
 - **Starting the documentation of a deliverable a few days before the deadline.** This
   deliverable required an ISO 29148 specification, usability requirements and logical database
