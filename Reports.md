@@ -80,7 +80,7 @@ Write and organize the requirements for the identity verification and security f
 **Are there any obstacles in the way?**  
 No major obstacles. The main challenge was making the security requirements clear and simple enough to understand.
 
-## Weekly 3: 
+## Weekly 3 - 2026-07-27
 
 ## Cristian Bolaños
 
@@ -118,3 +118,47 @@ Start working on the first development issues and build the initial functionalit
 
 **Are there any obstacles in the way?**  
 We had some minor configuration issues while setting up Django, but they were resolved and the project is now ready for development.
+
+# Retrospectives
+## Retrospective Sprint 1 - 2026/08/07
+ 
+### What should we continue to do?
+ 
+- **Writing every requirement with the specification template from the first draft.** It forced
+  us to state a measurable validation criterion for each one, and that removed most of the
+  ambiguity of our first version.
+- **Deriving the requirements from the Product Vision Board** instead of inventing features.
+  Every functional requirement can be traced back to a feature of the *Product* section or to
+  a business goal.
+- **Reviewing the deliverable against the evaluation rubric before submitting**, not after.
+- **Recording each class activity in the Wiki on the same day it is done**, while the decisions
+  are still fresh.
+
+### What should we start doing?
+ 
+- **Prioritising by value and not by technical dependency.** Our first prioritisation placed
+  sign-up, log in and password hashing as Must have because the system cannot work without
+  them. The feedback we received was clear: they are prerequisites, not selling points, and
+  they were pushing the real core of the MVP — the auction cycle and the escrow — out of the
+  first sprint.
+- **Splitting compound requirements from the start.** Several of our requirements joined two
+  actions with "and", which breaks the *singular* property required by ISO/IEC/IEEE 29148 and
+  makes them impossible to verify individually.
+- **Delivering each artefact in the format that was asked for.** Our Product Vision Board was
+  written as independent sections instead of a board, and it had to be redone.
+- **Assigning a responsible member and an iteration to every issue at the moment it is
+  created**, instead of leaving drafts to be completed later.  
+
+### What should we stop doing?
+ 
+- **Starting the documentation of a deliverable a few days before the deadline.** This
+  deliverable required an ISO 29148 specification, usability requirements and logical database
+  requirements that we had not anticipated, and we found out too late.
+- **Assuming the content of an assignment from the class slides alone.** The effort
+  distribution, the sprint placement rules and the required number of requirements were only
+  stated in documents we read late.
+- **Letting a weekly report slip.** We missed the report of week 2 and it was noticed. The
+  meeting is worth little if it is not recorded.
+- **Working on a deliverable without agreeing first on who does what.** It caused duplicated
+  work on the requirements table.
+
