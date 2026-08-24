@@ -119,44 +119,44 @@ Start working on the first development issues and build the initial functionalit
 **Are there any obstacles in the way?**  
 We had some minor configuration issues while setting up Django, but they were resolved and the project is now ready for development.
 
-## Weekly 6 - 2026-08-23
+## Weekly 5 - 2026-08-17
 
 ### Cristian Bolaños
 
 **What did you do last week?**
-Analyzed the new functional requirements to be addressed in the next stage of the project and helped evaluate which features should have priority based on the needs of the App.
+Analyzed the new functional requirements that we needed to address and participated in discussions about which features should be prioritized for the next stage of the project.
 
 **What are you going to do this week?**
-Continue refining the functional requirements and analyze the technologies and tools that could be used to implement the main features of the application.
+Analyze the technologies that could be used to implement the main requirements and continue refining the functional requirements based on the project's needs.
 
 **Are there any obstacles in the way?**
-One challenge was determining which technologies were the most appropriate for the project's requirements while keeping the implementation feasible for the team.
+One challenge was deciding which technologies would be the most appropriate for the project while keeping the implementation feasible and consistent with the requirements.
 
 ---
 
 ### Juan Bedoya
 
 **What did you do last week?**
-Reviewed the new functional requirements and participated in discussions about the technologies that could be used to develop the platform. We also received advice from a student from a later semester, who shared recommendations based on their experience with similar projects.
+Reviewed the new functional requirements and participated in discussions about the technologies that could be used for the application. We also listened to recommendations from the student assigned from later semesters, who shared advice based on their previous experience.
 
 **What are you going to do this week?**
-Help define the technology stack and continue organizing the functional requirements according to their priority and implementation complexity.
+Help define the technology stack and continue organizing the new functional requirements according to their importance and complexity.
 
 **Are there any obstacles in the way?**
-The main challenge was comparing different technological alternatives and deciding which ones would best fit the project's scope and requirements.
+The main challenge was comparing different technological alternatives and determining which ones were the best fit for the project's scope.
 
 ---
 
 ### Miguel Marín
 
 **What did you do last week?**
-Analyzed the new functional requirements, especially those related to security and the platform's core functionality. We also listened to recommendations from the student assigned to guide us from later semesters, which helped us identify possible improvements and avoid common implementation problems.
+Analyzed the new functional requirements, particularly those related to the platform's security and core functionality. We also received feedback and recommendations from the student assigned from later semesters, which helped us identify possible improvements.
 
 **What are you going to do this week?**
-Continue refining the requirements and investigate how the selected technologies can support the security and functional needs of the application.
+Continue refining the requirements and investigate how the selected technologies can support the main functionality and security needs of the application.
 
 **Are there any obstacles in the way?**
-No major obstacles. The main challenge was incorporating the feedback received while keeping the project within the scope and complexity planned for the current version.
+No major obstacles. The main challenge was incorporating the feedback received while keeping the project focused on the requirements and scope of the current version.
 
 
 # Retrospectives
