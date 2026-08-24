@@ -119,7 +119,7 @@ Start working on the first development issues and build the initial functionalit
 **Are there any obstacles in the way?**  
 We had some minor configuration issues while setting up Django, but they were resolved and the project is now ready for development.
 
-## Weekly 5 - 2026-08-17
+## Weekly 6 - 2026-08-17
 
 ### Cristian Bolaños
 
