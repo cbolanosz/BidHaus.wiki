@@ -119,6 +119,46 @@ Start working on the first development issues and build the initial functionalit
 **Are there any obstacles in the way?**  
 We had some minor configuration issues while setting up Django, but they were resolved and the project is now ready for development.
 
+## Weekly 6 - 2026-08-23
+
+### Cristian Bolaños
+
+**What did you do last week?**
+Analyzed the new functional requirements to be addressed in the next stage of the project and helped evaluate which features should have priority based on the needs of the App.
+
+**What are you going to do this week?**
+Continue refining the functional requirements and analyze the technologies and tools that could be used to implement the main features of the application.
+
+**Are there any obstacles in the way?**
+One challenge was determining which technologies were the most appropriate for the project's requirements while keeping the implementation feasible for the team.
+
+---
+
+### Juan Bedoya
+
+**What did you do last week?**
+Reviewed the new functional requirements and participated in discussions about the technologies that could be used to develop the platform. We also received advice from a student from a later semester, who shared recommendations based on their experience with similar projects.
+
+**What are you going to do this week?**
+Help define the technology stack and continue organizing the functional requirements according to their priority and implementation complexity.
+
+**Are there any obstacles in the way?**
+The main challenge was comparing different technological alternatives and deciding which ones would best fit the project's scope and requirements.
+
+---
+
+### Miguel Marín
+
+**What did you do last week?**
+Analyzed the new functional requirements, especially those related to security and the platform's core functionality. We also listened to recommendations from the student assigned to guide us from later semesters, which helped us identify possible improvements and avoid common implementation problems.
+
+**What are you going to do this week?**
+Continue refining the requirements and investigate how the selected technologies can support the security and functional needs of the application.
+
+**Are there any obstacles in the way?**
+No major obstacles. The main challenge was incorporating the feedback received while keeping the project within the scope and complexity planned for the current version.
+
+
 # Retrospectives
 ## Retrospective Sprint 1 - 2026/08/07
  
