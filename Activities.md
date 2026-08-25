@@ -218,7 +218,7 @@ Our goal is to keep fraud under one percent of transactions — and publish that
 
 BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
 
-# Requirements Prioritisation (MoSCoW)
+# Diagrams
 
 ## Component Diagram
 <img width="1237" height="574" alt="image" src="https://github.com/user-attachments/assets/7d9ac7d4-5b24-4c24-9dd9-c674614f2c78" />
