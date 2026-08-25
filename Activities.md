@@ -217,3 +217,5 @@ We're building the MVP now: the full auction cycle, seller verification, escrow-
 Our goal is to keep fraud under one percent of transactions — and publish that number, because it *is* the product.
 
 BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
+
+<img width="1237" height="574" alt="image" src="https://github.com/user-attachments/assets/7d9ac7d4-5b24-4c24-9dd9-c674614f2c78" />
