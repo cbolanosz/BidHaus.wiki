@@ -222,5 +222,5 @@ BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
 
 ## Component Diagram
 
-<img width="2209" height="832" alt="Untitled Diagram drawio(1)" src="https://github.com/user-attachments/assets/cff24bb3-a230-45cd-a409-6c3f73985011" />
+<img width="2809" height="432" alt="Untitled Diagram drawio(1)" src="https://github.com/user-attachments/assets/cff24bb3-a230-45cd-a409-6c3f73985011" />
 
