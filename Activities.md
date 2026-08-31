@@ -227,3 +227,8 @@ BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
 ## Data Diagram
 
 <img width="1955" height="446" alt="Data Diagram" src="https://github.com/user-attachments/assets/e209b2a4-6f48-46d6-8dd2-8da6ea305eb5" />
+
+## Deployment Diagram
+
+<img width="1188" height="540" alt="image" src="https://github.com/user-attachments/assets/20766482-2815-4757-ad22-5440647cc019" />
+
