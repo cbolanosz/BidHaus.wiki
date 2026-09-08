@@ -158,6 +158,43 @@ Continue refining the requirements and investigate how the selected technologies
 **Are there any obstacles in the way?**
 No major obstacles. The main challenge was incorporating the feedback received while keeping the project focused on the requirements and scope of the current version.
 
+## Cristian Bolaños
+
+**What did you do last week?**
+Implemented the account side of the platform: creating an account, logging in with email and password, logging out, and the administrator flow to approve or reject a verification request. Also reworked the header of the site so that the session state and the account options are visible on every page.
+
+**What are you going to do this week?**
+Review the work of the team, close the remaining details of the sprint and prepare the component, data and deployment diagrams for the delivery.
+
+**Are there any obstacles in the way?**
+Approving a request has to update the role and the verification state of the user at the same time, and keeping both consistent took an extra iteration before it worked properly.
+
+---
+
+## Juan Bedoya
+
+**What did you do last week?**
+Implemented the submission of the identity document for seller verification and the badge that marks a verified seller on the auction pages, including the deletion of the document once the request is resolved.
+
+**What are you going to do this week?**
+Test the verification flow end to end with real accounts and help review the notification work once it is finished.
+
+**Are there any obstacles in the way?**
+Identity documents cannot be stored in the public media folder, because only an administrator is allowed to read them. Solving it required a separate private storage and a view that checks the role before serving the file.
+
+---
+
+## Miguel Marín
+
+**What did you do last week?**
+Started the email notifications of the platform: the result sent to the winning bidder, thand the notice sent to a bidder whose bid has been surpassed.
+
+**What are you going to do this week?**
+Finish the three notifications, add their tests and integrate them with the auction closing command so that they are sent automatically.
+
+**Are there any obstacles in the way?**
+Sending email requires SMTP configuration that is not part of the code, so the notificatiot the console backend until the credentials are ready.
+
 
 # Retrospectives
 ## Retrospective Sprint 1 - 2026/08/07
