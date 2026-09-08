@@ -160,7 +160,7 @@ No major obstacles. The main challenge was incorporating the feedback received w
 
 ## Weekly 7 - 2026-08-31
 
-# Cristian Bolaños
+### Cristian Bolaños
 
 **What did you do last week?**
 Implemented the account side of the platform: creating an account, logging in with email and password, logging out, and the administrator flow to approve or reject a verification request. Also reworked the header of the site so that the session state and the account options are visible on every page.
@@ -173,7 +173,7 @@ Approving a request has to update the role and the verification state of the use
 
 ---
 
-# Juan Bedoya
+### Juan Bedoya
 
 **What did you do last week?**
 Implemented the submission of the identity document for seller verification and the badge that marks a verified seller on the auction pages, including the deletion of the document once the request is resolved.
@@ -186,16 +186,16 @@ Identity documents cannot be stored in the public media folder, because only an 
 
 ---
 
-# Miguel Marín
+### Miguel Marín
 
 **What did you do last week?**
-Started the email notifications of the platform: the result sent to the winning bidder, thand the notice sent to a bidder whose bid has been surpassed.
+Started the email notifications of the platform: the result sent to the winning bidder, and the notice sent to a bidder whose bid has been surpassed.
 
 **What are you going to do this week?**
 Finish the three notifications, add their tests and integrate them with the auction closing command so that they are sent automatically.
 
 **Are there any obstacles in the way?**
-Sending email requires SMTP configuration that is not part of the code, so the notificatiot the console backend until the credentials are ready.
+Sending email requires SMTP configuration that is not part of the code, so the notifications the console backend until the credentials are ready.
 
 
 # Retrospectives
