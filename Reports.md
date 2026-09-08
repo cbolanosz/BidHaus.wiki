@@ -158,7 +158,9 @@ Continue refining the requirements and investigate how the selected technologies
 **Are there any obstacles in the way?**
 No major obstacles. The main challenge was incorporating the feedback received while keeping the project focused on the requirements and scope of the current version.
 
-## Cristian Bolaños
+## Weekly 7 - 2026-08-31
+
+# Cristian Bolaños
 
 **What did you do last week?**
 Implemented the account side of the platform: creating an account, logging in with email and password, logging out, and the administrator flow to approve or reject a verification request. Also reworked the header of the site so that the session state and the account options are visible on every page.
@@ -171,7 +173,7 @@ Approving a request has to update the role and the verification state of the use
 
 ---
 
-## Juan Bedoya
+# Juan Bedoya
 
 **What did you do last week?**
 Implemented the submission of the identity document for seller verification and the badge that marks a verified seller on the auction pages, including the deletion of the document once the request is resolved.
@@ -184,7 +186,7 @@ Identity documents cannot be stored in the public media folder, because only an 
 
 ---
 
-## Miguel Marín
+# Miguel Marín
 
 **What did you do last week?**
 Started the email notifications of the platform: the result sent to the winning bidder, thand the notice sent to a bidder whose bid has been surpassed.
