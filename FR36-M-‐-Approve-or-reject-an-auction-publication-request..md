@@ -1,0 +1,1 @@
+The BidHaus system shall provide an administrator with the ability to approve or reject an auction publication request within 5 seconds.
