@@ -128,10 +128,11 @@ Bidhaus wiki pages · MD
 | FR33 | Reset a forgotten password. | Should |
 | FR34 | Offer international shipping. | Won't (now) |
 | FR35 | Operate through a native mobile application. | Won't (now) |
+| FR36 | Approve or reject an auction publication request. | Must |
 | NFR1 | Store user passwords hashed. | Should |
 | NFR2 | Register bids within 2 s with 20 concurrent bidders. | Should |
  
-**Totals:** 15 Must · 17 Should · 3 Could · 2 Won't (now).
+**Totals:** 16 Must · 17 Should · 3 Could · 2 Won't (now).
  
 ---
  
@@ -176,6 +177,7 @@ Bidhaus wiki pages · MD
 | FR33 | The BidHaus system should provide a registered user with the ability to reset their password through a recovery link sent to their email within 2 minutes. | Should |
 | FR34 | The BidHaus system won't provide a seller with the ability to offer international shipping. | Won't (now) |
 | FR35 | The BidHaus system won't provide a user with the ability to operate through a native mobile application. | Won't (now) |
+| FR36 | The BidHaus system shall provide an administrator with the ability to approve or reject an auction publication request within 5 seconds. | Must |
  
 ### Non-functional requirements
  
@@ -194,7 +196,7 @@ Placement rule: Must → sprints 1–3 · Should → sprints 2–4 · Could → 
 |---|---|---|---|
 | Sprint 1 | FR1, FR2, FR3, FR4, FR5, FR6, FR7, FR8 | 8 Must | The auction cycle end to end: publish with photos, browse, bid, see the bid history, automatic close and winning bid. Users are seeded through the Django admin |
 | Sprint 2 | FR21, FR22, FR30, FR31, FR32, FR9, FR10, FR11 | 2 Must + 6 Should | Identity verification, verified-seller badge, real accounts and the result and outbid notifications |
-| Sprint 3 | FR14, FR15, FR16, FR25, FR26, FR23, FR20, FR12 | 5 Must + 3 Should | The escrow money flow end to end, the fraud-risk score and the platform commission |
+| Sprint 3 | FR14, FR15, FR16, FR25, FR26, FR23, FR20, FR12, FR36 | 6 Must + 3 Should | The escrow money flow end to end, the fraud-risk score and the platform commission |
 | Sprint 4 | FR13, FR17, FR18, FR19, FR24, FR33, NFR1, NFR2 | 8 Should | Disputes, reputation, account recovery, password hashing and performance |
 | Sprint 4 (if time) | FR27, FR28, FR29 | 3 Could | Contingency — only if the sprint closes early |
 
