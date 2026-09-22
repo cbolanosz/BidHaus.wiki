@@ -197,6 +197,45 @@ Finish the three notifications, add their tests and integrate them with the auct
 **Are there any obstacles in the way?**
 Sending email requires SMTP configuration that is not part of the code, so the notifications the console backend until the credentials are ready.
 
+## Weekly 10 - 2026-09-21
+
+### Cristian Bolaños
+
+**What did you do last week?**
+Presented the account requirements and the component, data and deployment diagrams. Attended the session on ways to implement AI agents in projects, and met with the managers and their professor to discuss the differentiating factor of BidHaus and the plan to finish the second delivery inside the third one.
+
+**What are you going to do this week?**
+Work with the team on narrowing the platform to a single auction sector, most likely automobiles, and rewrite the parts of the requirements and the diagrams that the change affects.
+
+**Are there any obstacles in the way?**
+Focusing on one sector this late means revisiting decisions that were already documented, and the work of finishing the second delivery does not count towards a grade, so we have to fit it in alongside the third one.
+
+---
+
+### Juan Bedoya
+
+**What did you do last week?**
+Tested the identity verification flow end to end with real accounts. Attended the session on implementing AI agents in projects and the meeting with the managers, where we discussed specialising the platform in one sector and how to close the second delivery.
+
+**What are you going to do this week?**
+Study what specialising in vehicle auctions implies for the data we ask a seller for, and help close the pending points of the second delivery.
+
+**Are there any obstacles in the way?**
+A vehicle needs information that a generic article does not, so it is not yet clear how much of what is already built has to change.
+
+---
+
+### Miguel Marín
+
+**What did you do last week?**
+Finished the email notifications and integrated them with the auction closing command. Attended the session on implementing AI agents in projects and the meeting with the managers and their professor about the direction of the project.
+
+**What are you going to do this week?**
+Look into where an AI agent could add real value to the platform, and support the team in adapting the project to a single auction sector.
+
+**Are there any obstacles in the way?**
+The notifications still depend on SMTP credentials that are not configured yet, so they keep running against the console backend.
+
 
 # Retrospectives
 ## Retrospective Sprint 1 - 2026/08/07
