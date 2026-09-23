@@ -237,3 +237,11 @@ BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
 # Evaluation UX
 
 [Evaluation_UX.xlsx](https://github.com/user-attachments/files/32579951/Evaluation_UX.xlsx)
+
+# Brand Identity
+
+## Logo
+
+## Slogan
+
+## Collor Palette
