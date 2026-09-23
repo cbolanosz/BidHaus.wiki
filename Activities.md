@@ -251,4 +251,10 @@ Puja con confianza.
 ## Color palette
 <img width="1440" height="610" alt="bidhaus-paleta-de-color" src="https://github.com/user-attachments/assets/9038a1c9-793b-44e1-98fa-9e2ee03efd6f" />
 
+# Updated diagrams
+
+## Component Diagram
+## Data Diagram
+## Deployment Diagram
+<img width="1052" height="706" alt="image" src="https://github.com/user-attachments/assets/4099220a-3fd2-4e26-b122-1f62002d8e04" />
 
