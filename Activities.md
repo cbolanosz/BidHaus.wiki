@@ -256,5 +256,5 @@ Puja con confianza.
 ## Component Diagram
 ## Data Diagram
 ## Deployment Diagram
-<img width="1320" height="451" alt="image" src="https://github.com/user-attachments/assets/4c95d9b2-1ff0-4f8e-99cd-03e76364dd86" />
+<img width="1320" height="651" alt="image" src="https://github.com/user-attachments/assets/4c95d9b2-1ff0-4f8e-99cd-03e76364dd86" />
 
