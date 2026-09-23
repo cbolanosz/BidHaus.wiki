@@ -234,3 +234,6 @@ BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
 
 <img width="1007" height="490" alt="image" src="https://github.com/user-attachments/assets/121809e0-c8e5-4bd3-8d6a-e39428904fdf" />
 
+# Evaluation UX
+
+[Evaluation_UX.xlsx](https://github.com/user-attachments/files/32579951/Evaluation_UX.xlsx)
