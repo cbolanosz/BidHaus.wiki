@@ -244,4 +244,4 @@ BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
 
 ## Slogan
 
-## Collor Palette
+## Color palette
