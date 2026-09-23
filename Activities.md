@@ -241,7 +241,7 @@ BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
 # Brand Identity
 
 ## Logo
-<img width="3840" height="2160" alt="bidhaus-logotipo" src="https://github.com/user-attachments/assets/05571337-4e2a-4ceb-9434-211ce471ac9f" />
+<img width="2840" height="1160" alt="bidhaus-logotipo" src="https://github.com/user-attachments/assets/05571337-4e2a-4ceb-9434-211ce471ac9f" />
 
 
 ## Slogan
@@ -249,6 +249,6 @@ BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
 Puja con confianza.
 
 ## Color palette
-<img width="3840" height="2160" alt="bidhaus-paleta-de-color" src="https://github.com/user-attachments/assets/9038a1c9-793b-44e1-98fa-9e2ee03efd6f" />
+<img width="2840" height="1160" alt="bidhaus-paleta-de-color" src="https://github.com/user-attachments/assets/9038a1c9-793b-44e1-98fa-9e2ee03efd6f" />
 
 
