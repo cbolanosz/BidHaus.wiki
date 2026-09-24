@@ -249,7 +249,7 @@ BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
 Puja con confianza.
 
 ## Color palette
-<img width="1440" height="570" alt="bidhaus-paleta-de-color" src="https://github.com/user-attachments/assets/9038a1c9-793b-44e1-98fa-9e2ee03efd6f" />
+<img width="1440" height="600" alt="bidhaus-paleta-de-color" src="https://github.com/user-attachments/assets/9038a1c9-793b-44e1-98fa-9e2ee03efd6f" />
 
 # Updated diagrams
 
