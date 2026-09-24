@@ -254,7 +254,7 @@ Puja con confianza.
 # Updated diagrams
 
 ## Component Diagram
-<img width="972" height="680" alt="BidHaus-componentes-sprint3 drawio" src="https://github.com/user-attachments/assets/ad06755e-b336-4568-85e8-a178518a4709" />
+<img width="972" height="480" alt="BidHaus-componentes-sprint3 drawio" src="https://github.com/user-attachments/assets/ad06755e-b336-4568-85e8-a178518a4709" />
 
 ## Data Diagram
 <img width="1200" height="1112" alt="Untitled Diagram-Page-2 drawio" src="https://github.com/user-attachments/assets/06c50198-bcc0-4be5-9508-6cab50fe27b0" /> 
