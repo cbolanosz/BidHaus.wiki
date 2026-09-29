@@ -236,6 +236,44 @@ Look into where an AI agent could add real value to the platform, and support th
 **Are there any obstacles in the way?**
 The notifications still depend on SMTP credentials that are not configured yet, so they keep running against the console backend.
 
+## Weekly 11 - 2026-09-28
+
+### Cristian Bolaños
+
+**What did you do last week?**
+Held meetings about the direction of the project and concluded that the application does not need to focus on a single auction sector, so it keeps its general scope. Also reviewed the Sprint 3 issues and divided them among the team.
+
+**What are you going to do this week?**
+Build the escrow flow and the seller's view of their auctions: retain the winner's payment in escrow (FR14), confirm that an item was received (FR15), release the escrow funds to the seller (FR16) and let sellers consult their own published auctions (FR12).
+
+**Are there any obstacles in the way?**
+The escrow issues depend on each other. Funds can only be released once the reception is confirmed, so they have to be built in that order, and the payment states must stay consistent across all three.
+
+---
+
+### Juan Bedoya
+
+**What did you do last week?**
+Reviewed the requirements we had already documented to check that they still hold now that the application keeps its general scope, and helped close the pending points of the second delivery.
+
+**What are you going to do this week?**
+Work on the trust score and commission features: calculate a trust score per auction (FR25), approve or reject identity-verification requests (FR23) and deduct the application commission (FR20).
+
+**Are there any obstacles in the way?**
+It is not yet clear which signals should count in the trust score or how much weight each one should get, especially because the score has to work for any type of item. FR25 also has to be ready before the score can be displayed.
+
+---
+
+### Miguel Marín
+
+**What did you do last week?**
+Looked into where an AI agent could add real value to the application and supported the team in keeping the project's general scope after those meetings.
+
+**What are you going to do this week?**
+Work on the administrator review of auctions and the trust score display: approve or reject auction publication requests (FR36) and display the trust score of an auction (FR26).
+
+**Are there any obstacles in the way?**
+Displaying the score depends on the calculation Juan is building in FR25, so I will coordinate with him on the format of the score. The email notifications also still depend on SMTP credentials that are not configured yet.
 
 # Retrospectives
 ## Retrospective Sprint 1 - 2026/08/07
