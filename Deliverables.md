@@ -436,3 +436,5 @@ User ──1:N──► Auction ──1:N──► Bid ◄──N:1── User
 ### 3. Video
 
 https://eafit-my.sharepoint.com/:v:/g/personal/cdbolanosg_eafit_edu_co/IQAplQSzV0EDT5RnVSnHhesUAXF3k8Pzts-aQJ8CXR4JI7c?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=w2C4yE
+
+# Deliverable 3
