@@ -463,16 +463,16 @@ https://eafit-my.sharepoint.com/:v:/g/personal/cdbolanosg_eafit_edu_co/IQAplQSzV
 #### Color Pallete
 <img width="1440" height="550" alt="bidhaus-paleta-de-color" src="https://github.com/user-attachments/assets/9038a1c9-793b-44e1-98fa-9e2ee03efd6f" />
 
-#### Sing Up
-<img width="1920" height="869" alt="image" src="https://github.com/user-attachments/assets/05780ff0-67c2-40ea-9505-279c448c34eb" />
+#### Sign Up
+<img width="100%" alt="Pantalla de creación de cuenta" src="https://github.com/user-attachments/assets/05780ff0-67c2-40ea-9505-279c448c34eb" />
 
 #### Log In
-<img width="1920" height="869" alt="image" src="https://github.com/user-attachments/assets/2376337d-29a6-44d9-9373-e8829abdc00d" />
+<img width="100%" alt="Pantalla de inicio de sesión" src="https://github.com/user-attachments/assets/2376337d-29a6-44d9-9373-e8829abdc00d" />
 
 #### Auctions
-<img width="1920" height="869" alt="image" src="https://github.com/user-attachments/assets/13a891a9-73c1-4ecf-9add-fa486fc2f584" />
+<img width="100%" alt="Catálogo de subastas abiertas" src="https://github.com/user-attachments/assets/13a891a9-73c1-4ecf-9add-fa486fc2f584" />
 
 #### My Auctions
-<img width="1920" height="869" alt="image" src="https://github.com/user-attachments/assets/49b6deff-9ed9-4441-ae7d-313f625753cf" />
+<img width="100%" alt="Lista de subastas publicadas por el vendedor" src="https://github.com/user-attachments/assets/49b6deff-9ed9-4441-ae7d-313f625753cf" />
 
 ### 3. Video
