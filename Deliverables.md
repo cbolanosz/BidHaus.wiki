@@ -438,3 +438,22 @@ User ──1:N──► Auction ──1:N──► Bid ◄──N:1── User
 https://eafit-my.sharepoint.com/:v:/g/personal/cdbolanosg_eafit_edu_co/IQAplQSzV0EDT5RnVSnHhesUAXF3k8Pzts-aQJ8CXR4JI7c?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=w2C4yE
 
 # Deliverable 3
+
+### 1. Architecture & Data
+
+#### 1.1 Deployment Diagram  
+#### 1.2 Component Diagram  
+#### 1.3 Data Model
+
+### 2. Corporate Image
+
+#### Logo
+#### Slogan
+#### Color Pallete
+#### Sing Up
+#### Log In
+#### Feed
+#### My Auctions
+
+### 3. Video
+  
