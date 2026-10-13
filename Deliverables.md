@@ -456,7 +456,7 @@ https://eafit-my.sharepoint.com/:v:/g/personal/cdbolanosg_eafit_edu_co/IQAplQSzV
 <img width="1440" height="570" alt="bidhaus-logotipo" src="https://github.com/user-attachments/assets/05571337-4e2a-4ceb-9434-211ce471ac9f" />
 
 #### Slogan
-<img width="920" height="80" alt="BidHaus · Lienzo@1x" src="https://github.com/user-attachments/assets/b89e99fa-12aa-402e-805b-b4a37a933e64" />
+<img width="80" height="80" alt="BidHaus · Lienzo@1x" src="https://github.com/user-attachments/assets/b89e99fa-12aa-402e-805b-b4a37a933e64" />
 
 #### Color Pallete
 <img width="1440" height="570" alt="bidhaus-paleta-de-color" src="https://github.com/user-attachments/assets/9038a1c9-793b-44e1-98fa-9e2ee03efd6f" />
