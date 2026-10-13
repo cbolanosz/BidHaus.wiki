@@ -318,3 +318,29 @@ What should we stop doing?
 - **Working on a deliverable without agreeing first on who does what.** It caused duplicated
   work on the requirements table.
 
+ ## Retrospective Sprint 3 - 2026/10/12
+
+  ### What should we continue to do?
+
+  - Implementing one requirement at a time and closing it with a single commit that carries its identifier. The history now reads as the list of requirements in the order they were delivered, and tracing a requirement to its code takes one `git log`.
+  - Measuring every requirement against the validation criterion we wrote for it. We built a throwaway test for each one, ran it, recorded the number and deleted it: FR12 answers in 10 ms against a limit of 3 seconds, FR14 retains the payment in 13 ms against 10 seconds, FR25 scores an auction in 157 ms against a minute. The criterion stops being decoration and becomes evidence.
+  - Writing a test for every service function. The suite went from 221 to 345 tests this sprint, and three of the defects we found were found by a test and not by a person clicking.
+- Letting a component find out what happened through a signal instead of importing the module that caused it. `escrow` and `analytics` both hold foreign keys to `auctions`, so the reverse import would have been a real circular-import error. The dependencies point in one direction and a new component can be added without touching the old ones.
+- Keeping the diagrams in step with the code in the same sprint, not at the end. When the professor asked us to rename the fraud-risk score, we changed the specification, the diagrams and the planned code in one pass.
+
+### What should we start doing?
+
+- Reviewing a branch before merging it into `main`. A pull request was merged this sprint that added `python-dotenv` and removed the pinned versions from `requirements.txt`. The project is allowed exactly two third-party packages, and nobody read the diff before the merge button.
+- Checking a change against the hard constraints of the project, not only against whether it works. The change above worked perfectly; it was still against a rule we wrote ourselves in the first sprint.
+- Walking the complete path of the user after finishing a requirement. FR15 let a buyer confirm that they received an item, the service was correct and the tests passed, and the buyer had no way of reaching the page: a closed auction leaves the catalogue. We only saw it when we tried to demonstrate it.
+- Agreeing where one requirement ends and the next begins before starting. FR15, FR16 and FR20 describe a single transition of the money, and we found that out while writing FR15 instead of while planning the sprint.
+- Telling the team before changing shared configuration. We turned `DEBUG` off by default and the next person who pulled got the site with no styles at all, because with it off Django stops serving the stylesheet.
+- Running `git pull` before starting the day's work. Two pushes were rejected this sprint for work that had been sitting on the remote since the morning.
+
+### What should we stop doing?
+
+- Treating a requirement as finished because its tests are green. Tests prove that the rule holds; they do not prove that a person can find the button.
+- Showing information to whoever happens to be on the page. We put the breakdown of the platform commission on the payment page, and that meant every buyer could read what BidHaus charges the seller. It is a commercial term between those two, and it was corrected only because someone asked why the buyer was seeing it.
+- Redoing a diagram three times for the same reason. The data diagram was rebuilt because relationships pointed at the wrong rows, then again because the lines overlapped, then again because the components were not legible. Agreeing on the notation and the layout once would have cost less than the three rounds.
+- Assuming that the author of a commit is the only thing Git records. Several commits were pushed with one of us as the author and another as the committer, and GitHub displayed both names, which is exactly what we were trying to avoid.
+
