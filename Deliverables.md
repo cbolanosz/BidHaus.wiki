@@ -465,7 +465,7 @@ https://eafit-my.sharepoint.com/:v:/g/personal/cdbolanosg_eafit_edu_co/IQAplQSzV
 
 #### Sing Up
 #### Log In
-#### Feed
+#### Auctions
 #### My Auctions
 
 ### 3. Video
