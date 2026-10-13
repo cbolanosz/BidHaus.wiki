@@ -441,9 +441,14 @@ https://eafit-my.sharepoint.com/:v:/g/personal/cdbolanosg_eafit_edu_co/IQAplQSzV
 
 ### 1. Architecture & Data
 
-#### 1.1 Deployment Diagram  
-#### 1.2 Component Diagram  
+#### 1.1 Deployment Diagram
+<img width="1320" height="551" alt="image" src="https://github.com/user-attachments/assets/4c95d9b2-1ff0-4f8e-99cd-03e76364dd86" />
+
+#### 1.2 Component Diagram 
+<img width="972" height="480" alt="BidHaus-componentes-sprint3 drawio" src="https://github.com/user-attachments/assets/ad06755e-b336-4568-85e8-a178518a4709" />
+
 #### 1.3 Data Model
+<img width="1200" height="912" alt="Untitled Diagram-Page-2 drawio" src="https://github.com/user-attachments/assets/06c50198-bcc0-4be5-9508-6cab50fe27b0" /> 
 
 ### 2. Corporate Image
 
@@ -456,4 +461,3 @@ https://eafit-my.sharepoint.com/:v:/g/personal/cdbolanosg_eafit_edu_co/IQAplQSzV
 #### My Auctions
 
 ### 3. Video
-  
