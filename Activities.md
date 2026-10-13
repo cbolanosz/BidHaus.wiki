@@ -238,16 +238,5 @@ BidHaus turns bidding from a bet on a stranger into a transaction you can trust.
 
 [Evaluation_UX.xlsx](https://github.com/user-attachments/files/32579951/Evaluation_UX.xlsx)
 
-# Brand Identity
 
-## Logo
-<img width="1440" height="570" alt="bidhaus-logotipo" src="https://github.com/user-attachments/assets/05571337-4e2a-4ceb-9434-211ce471ac9f" />
-
-
-## Slogan
-
-Puja con confianza.
-
-## Color palette
-<img width="1440" height="570" alt="bidhaus-paleta-de-color" src="https://github.com/user-attachments/assets/9038a1c9-793b-44e1-98fa-9e2ee03efd6f" />
 
