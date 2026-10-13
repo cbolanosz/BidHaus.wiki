@@ -453,7 +453,7 @@ https://eafit-my.sharepoint.com/:v:/g/personal/cdbolanosg_eafit_edu_co/IQAplQSzV
 ### 2. Corporate Image
 
 #### Logo
-<img width="1440" height="560" alt="bidhaus-logotipo" src="https://github.com/user-attachments/assets/05571337-4e2a-4ceb-9434-211ce471ac9f" />
+<img width="1440" height="550" alt="bidhaus-logotipo" src="https://github.com/user-attachments/assets/05571337-4e2a-4ceb-9434-211ce471ac9f" />
 
 #### Slogan
 <p align="center">
@@ -461,7 +461,7 @@ https://eafit-my.sharepoint.com/:v:/g/personal/cdbolanosg_eafit_edu_co/IQAplQSzV
 </p>
 
 #### Color Pallete
-<img width="1440" height="570" alt="bidhaus-paleta-de-color" src="https://github.com/user-attachments/assets/9038a1c9-793b-44e1-98fa-9e2ee03efd6f" />
+<img width="1440" height="550" alt="bidhaus-paleta-de-color" src="https://github.com/user-attachments/assets/9038a1c9-793b-44e1-98fa-9e2ee03efd6f" />
 
 #### Sing Up
 #### Log In
