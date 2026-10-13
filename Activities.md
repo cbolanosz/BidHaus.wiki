@@ -251,14 +251,3 @@ Puja con confianza.
 ## Color palette
 <img width="1440" height="570" alt="bidhaus-paleta-de-color" src="https://github.com/user-attachments/assets/9038a1c9-793b-44e1-98fa-9e2ee03efd6f" />
 
-# Updated diagrams
-
-## Component Diagram
-<img width="972" height="480" alt="BidHaus-componentes-sprint3 drawio" src="https://github.com/user-attachments/assets/ad06755e-b336-4568-85e8-a178518a4709" />
-
-## Data Diagram
-<img width="1200" height="912" alt="Untitled Diagram-Page-2 drawio" src="https://github.com/user-attachments/assets/06c50198-bcc0-4be5-9508-6cab50fe27b0" /> 
-
-## Deployment Diagram
-<img width="1320" height="551" alt="image" src="https://github.com/user-attachments/assets/4c95d9b2-1ff0-4f8e-99cd-03e76364dd86" />
-
