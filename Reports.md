@@ -275,7 +275,7 @@ Work on the administrator review of auctions and the trust score display: approv
 **Are there any obstacles in the way?**
 Displaying the score depends on the calculation Juan is building in FR25, so I will coordinate with him on the format of the score. The email notifications also still depend on SMTP credentials that are not configured yet.
 
-## Weekly 13 - 2026-10-20
+## Weekly 13 - 2026-10-19
 
 ### Cristian Bolaños
 
