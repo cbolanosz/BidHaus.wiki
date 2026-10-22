@@ -275,6 +275,46 @@ Work on the administrator review of auctions and the trust score display: approv
 **Are there any obstacles in the way?**
 Displaying the score depends on the calculation Juan is building in FR25, so I will coordinate with him on the format of the score. The email notifications also still depend on SMTP credentials that are not configured yet.
 
+## Weekly 14 - 2026-10-20
+
+### Cristian Bolaños
+
+**What did you do last week?**
+Closed the third delivery: the escrow money flow, the commission charged to the seller when the funds are released, the trust score of each auction and the page where a seller consults everything they have published. Prepared the component, data and deployment diagrams of the sprint, the brand identity, the interface captures and the retrospective, and demonstrated the platform to the professor.
+
+**What are you going to do this week?**
+Plan the fourth and last sprint around two goals: finishing the requirements that are still open and deploying the application on AWS, which is the topic of this week in the schedule. On the development side, start the dispute flow so that a buyer who does not receive the item as described can open a case and attach evidence.
+
+**Are there any obstacles in the way?**
+The deployment diagram we drew assumes a single server holding the database file and the uploaded photographs, so we have to confirm which AWS service gives us that without changing the database engine, and the application still has to be served over HTTPS, which is a requirement we have not had to satisfy while working locally.
+
+---
+
+### Juan Bedoya
+
+**What did you do last week?**
+Finished the administrator flow to approve or reject an identity-verification rw pages with real accounts, checking that only the buyer, the seller and anadministrator can open a transaction.
+
+**What are you going to do this week?**
+Study what the deployment on AWS needs from the configuration of the project, ay by email together with the review of how the passwords are stored, so thatthey follow the standard the security requirement asks for.
+
+**Are there any obstacles in the way?**
+The recovery link travels by email and the email credentials live outside the cnot versioned, so the flow cannot be tested end to end until those values existin the server environment.
+
+---
+
+### Miguel Marín
+
+**What did you do last week?**
+Implemented the moderation of publication requests, so that an auction a selleran administrator approves it, and the panel that shows the trust score of anauction with the factors that produced it.
+
+**What are you going to do this week?**
+Support the deployment on AWS and build the page where a bidder consults all th
+
+**Are there any obstacles in the way?**
+Closing an auction and sending its notifications still happens inside the web request, which works on our machines but has to be moved to a scheduled task before the application runs on a
+server with real users.
+
 # Retrospectives
 ## Retrospective Sprint 1 - 2026/08/07
  
