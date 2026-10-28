@@ -480,3 +480,23 @@ https://eafit-my.sharepoint.com/:v:/g/personal/cdbolanosg_eafit_edu_co/IQAplQSzV
 <img width="100%" alt="Lista de subastas publicadas por el vendedor" src="https://github.com/user-attachments/assets/49b6deff-9ed9-4441-ae7d-313f625753cf" />
 
 ### 3. Video
+
+# Deliverable 4
+
+### 1. Validation of Product Vision and Course Requirements
+
+#### 1.1 Product Vision Board Validation
+#### 1.2 Data Analytics Requirement Validation
+#### 1.3 Project Requirements
+#### 1.4 Deployment Validation
+
+### 2. System design
+#### 2.1 Deployment View
+#### 2.2 Implementation View
+<img width="100%" alt="BidHaus-componentes-sprint4 drawio" src="https://github.com/user-attachments/assets/aafe3092-039a-4251-908e-bcae8e7c5ae8" />
+
+#### 2.3. Data Model
+
+### 3. Usability analysis
+### 4. Executive Project Infographic
+### 5. Limitations and Future Work
