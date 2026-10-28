@@ -315,6 +315,45 @@ Support the deployment on AWS and build the page where a bidder consults all th
 Closing an auction and sending its notifications still happens inside the web request, which works on our machines but has to be moved to a scheduled task before the application runs on a
 server with real users.
 
+## Weekly 14 - 2026-10-26
+
+### Cristian Bolaños
+
+**What did you do last week?**
+Planned the fourth sprint with the team and wrote the whole remaining backlog as issues on the project board, assigned and ordered, so that each of us knows what is ours. Also fixed a gap left by the third delivery: a seller who had sold a lot could not reach the retained payment from their own page, only by typing the address by hand.
+
+**What are you going to do this week?**
+Start the dispute flow, which is the largest piece of the sprint: opening a case over a transaction, attaching evidence to it and resolving it as an administrator. In parallel, study what the deployment on AWS requires and begin updating the component, data and deployment diagrams, because the disputes add tables that none of the three diagrams show yet.
+
+**Are there any obstacles in the way?**
+A dispute has to block the release of the funds while it is open, so it touches the part of the system that already moves money and that we closed last sprint. It has to be built without breaking what is already working, and the diagrams cannot be updated until the shape of the new tables is settled.
+
+---
+
+### Juan Bedoya
+
+**What did you do last week?**
+Reviewed the state of the requirements that are still open and agreed with the team on which ones are mine for this sprint. Went over the account flows again to see what the password recovery can reuse from what already exists.
+
+**What are you going to do this week?**
+Build the recovery of a forgotten password through a link sent by email, and review how the passwords are stored so that they follow the OWASP standard the security requirement asks for.
+
+**Are there any obstacles in the way?**
+The recovery link travels by email, and the email credentials are kept outside the repository, in a local file. Until the server environment has them, the flow can only be tested against the console, not with a real inbox.
+
+---
+
+### Miguel Marín
+
+**What did you do last week?**
+Closed the requirements that were mine in the third delivery: the moderation of publication requests and the panel that shows the trust score of an auction.
+
+**What are you going to do this week?**
+Build the page where a bidder consults all the bids they have placed, and prepare the measurement of twenty concurrent bidders that the performance requirement asks for.
+
+**Are there any obstacles in the way?**
+The database we use serialises the writes, so measuring twenty simultaneous bids may show locking errors that do not appear when a single person is bidding. We have to decide how many times a bid is retried before it is reported as failed.
+
 # Retrospectives
 ## Retrospective Sprint 1 - 2026/08/07
  
