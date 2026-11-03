@@ -556,7 +556,53 @@ The table lists every requirement of the Software Requirements Specification (De
 **Summary:** 31 of 36 functional requirements developed (all 16 *Must* and all 15 *Should*) and 2 of 2 non-functional requirements. FR25 and FR26 keep the wording of the specification (*fraud-risk score*); in the application the score is called *trust score*. The five requirements not developed are the three *Could have* items (FR27, FR28, FR29) and the two *Won't have (now)* items (FR34, FR35).
  
 #### 1.4 Deployment Validation
-  ```mermaid
+
+The application is deployed on an Amazon EC2 instance of the AWS Academy Learner Lab.
+
+| | |
+|---|---|
+| **Deployment URL** | http://34.234.86.62/ |
+| **Provider** | Amazon Web Services, EC2, region `us-east-1` |
+| **Instance** | `t3.micro` (2 vCPU, 1 GiB), Amazon Linux 2023 |
+| **Runtime** | Python 3.12, Django 6.0.7, SQLite in WAL mode |
+| **Entry point** | `manage.py runserver 0.0.0.0:80 --insecure` |
+| **Configuration** | `.env` on the instance; the file is not in the repository |
+
+<!-- CAPTURA: navegador con http://34.234.86.62/ y la barra de direcciones visible -->
+
+The deployed instance runs with `DEBUG` off, so a visitor who reaches an address that
+does not exist sees the error pages of the project and never a traceback. The database
+is created on the server with `manage.py migrate`, and the catalogue is filled by
+`scripts/seed_demo.py`, which publishes, approves, bids and closes through the services
+of the product rather than writing states by hand.
+
+**Deployment limitations**
+
+- **No HTTPS.** Traffic travels over HTTP. SR02 asks for HTTPS, which needs a domain name
+  and a certificate; the Learner Lab gives a public IP that changes every time the instance
+  restarts, and a certificate cannot be issued for an IP. This is the one requirement of the
+  specification the deployment does not meet.
+- **The development server.** `runserver` is what serves the application. Django states it is
+  not meant for production; a real deployment would put Gunicorn behind Nginx, with
+  `bidhaus/wsgi.py` as the entry point.
+- **No scheduler.** `close_auctions` is not registered in cron on this instance, so the
+  30-second tolerance of FR7 is not met by the scheduler. An expired auction is still closed
+  when somebody opens its page, which is the lazy check the service implements for this case.
+- **A single process.** The in-process lock that serialises concurrent bids (NFR2) coordinates
+  the threads of one process. With several workers or several instances it would not, and the
+  price check inside the transaction would be the only protection left.
+- **Files on the instance disk.** Photographs, identity documents and dispute evidence live on
+  the EBS volume of the instance, so they do not survive terminating it and are not shared
+  with a second server.
+- **The address is temporary.** The Learner Lab stops the instance when the session ends, and
+  the public IP changes on restart. `BIDHAUS_ALLOWED_HOSTS` and `BIDHAUS_SITE_URL` have to be
+  updated in the `.env` each time.
+
+### 2. System design
+ 
+#### 2.1 Deployment View
+
+```mermaid
 flowchart TB
     subgraph client["«device» Client device (desktop or mobile)"]
         browser["«execution environment»<br/>Web browser<br/>HTML + CSS"]
@@ -585,53 +631,20 @@ flowchart TB
     app -- "SMTP over TLS" --> mail
     closer -- "Django ORM" --> db
     closer -- "SMTP over TLS" --> mail
-
-### 2. System design
- 
-#### 2.1 Deployment View
- 
-```mermaid
-flowchart TB
-    subgraph client["«device» Client device (desktop or mobile)"]
-        browser["«execution environment»<br/>Web browser<br/>HTML + CSS"]
-    end
- 
-    subgraph server["«device» Application server (Linux)"]
-        subgraph python["«execution environment» Python 3.12+"]
-            app["«artifact» BidHaus web application<br/>Django 6.0.7<br/>accounts, auctions, escrow, reputation, analytics"]
-            pillow["«artifact» Pillow 12.3.0<br/>image validation"]
-            dotenv["«artifact» python-dotenv 1.2.4<br/>reads the .env file"]
-            closer["«artifact» close_auctions<br/>management command"]
-        end
-        cron["«execution environment»<br/>cron, every 30 seconds"]
-        db[("«artifact» db.sqlite3<br/>SQLite, WAL mode")]
-        media["«artifact» media/<br/>auction photographs"]
-        private["«artifact» private-media/<br/>identity documents and dispute evidence"]
-    end
- 
-    mail["«external system»<br/>Email service<br/>smtp.gmail.com:587"]
- 
-    browser -- "HTTPS" --> app
-    app -- "Django ORM" --> db
-    app -- "file system" --> media
-    app -- "file system" --> private
-    app -- "SMTP over TLS" --> mail
-    cron -- "runs" --> closer
-    closer -- "Django ORM" --> db
-    closer -- "SMTP over TLS" --> mail
 ```
- 
+
 | Node | Technology | Version | Role |
 |---|---|---|---|
 | Client device | Any modern web browser | - | Renders the Django templates (HTML and CSS, no JavaScript framework) |
-| Application server | Python | 3.12 or higher | Runs the application; `runserver` in development, `bidhaus/wsgi.py` as the entry point for a WSGI server |
+| Application server | Amazon EC2 `t3.micro`, Amazon Linux 2023 | - | Hosts the application; 2 vCPU and 1 GiB of memory |
+| Runtime | Python | 3.12 | Runs the application with `manage.py runserver 0.0.0.0:80 --insecure`. A production deployment would use Gunicorn behind Nginx with `bidhaus/wsgi.py`; that is future work |
 | Web framework | Django | 6.0.7 | Model-View-Template, with a service layer between views and models |
 | Image library | Pillow | 12.3.0 | Required by `ImageField` for the auction photographs |
-| Configuration | python-dotenv | 1.2.4 | Loads the `.env` file; a real environment variable always wins |
-| Database | SQLite (WAL mode) | bundled with Python | Single file `db.sqlite3` |
-| Scheduler | cron | - | Runs `python manage.py close_auctions` every 30 seconds (FR7 to FR10) |
-| External system | SMTP service (Gmail by default) | - | Result and outbid notifications (FR9, FR10, FR11) |
- 
+| Configuration | python-dotenv | 1.2.4 | Loads the `.env` file of the instance; a real environment variable always wins |
+| Database | SQLite (WAL mode) | bundled with Python | Single file `db.sqlite3` on the EBS volume |
+| Scheduler | cron | - | Not configured on this instance. `close_auctions` is run by hand; an expired auction is also closed when somebody opens its page |
+| External system | Gmail SMTP | - | Result, outbid and password-recovery notifications (FR9 to FR11, FR33) |
+
 #### 2.2 Implementation View
 <img width="100%" alt="BidHaus-componentes-sprint4 drawio" src="https://github.com/user-attachments/assets/aafe3092-039a-4251-908e-bcae8e7c5ae8" />
 
@@ -691,7 +704,7 @@ erDiagram
         decimal starting_price
         decimal current_price
         datetime closing_date
-        string state "pending, open, closed, rejected"
+        string state "pending, open, closed, cancelled, rejected"
         int winning_bid_id FK
         datetime published_at
         int resolved_by_id FK
