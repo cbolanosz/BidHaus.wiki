@@ -561,7 +561,7 @@ The application is deployed on an Amazon EC2 instance of the AWS Academy Learner
 
 | | |
 |---|---|
-| **Deployment URL** | http://34.234.86.62/ |
+| **Deployment URL** | http://54.89.185.201/ |
 | **Provider** | Amazon Web Services, EC2, region `us-east-1` |
 | **Instance** | `t3.micro` (2 vCPU, 1 GiB), Amazon Linux 2023 |
 | **Runtime** | Python 3.12, Django 6.0.7, SQLite in WAL mode |
