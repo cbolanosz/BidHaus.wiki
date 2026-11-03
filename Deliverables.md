@@ -481,22 +481,358 @@ https://eafit-my.sharepoint.com/:v:/g/personal/cdbolanosg_eafit_edu_co/IQAplQSzV
 
 ### 3. Video
 
-# Deliverable 4
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Deliverable 4</h1>
+<h3>1. Validation of Product Vision and Course Requirements</h3>
+<h4>1.1 Product Vision Board Validation</h4>
+<p>Each element of the Product Vision Board defined at the beginning of the project (wiki page <em>Activities</em>) is compared with the final state of the application. Note: the fraud-risk score of the original board was renamed <strong>trust score</strong> (shown to users as <em>Índice de confianza</em>) at the request of the professor.</p>
+
+Element | Initial Definition | Achievement Level | Evidence
+-- | -- | -- | --
+Vision | A marketplace for people who buy second-hand, refurbished and collectible items in online auctions. A web application that verifies every seller's identity, holds each payment in escrow until the buyer confirms the item arrived, and shows a data-driven risk indicator on every auction. Unlike general peer-to-peer auction sites, only verified sellers publish, money is released only after buyer confirmation, and transaction data becomes a fraud-risk and fair-price signal visible before bidding. | Mostly achieved. Verified sellers, escrow and the risk indicator are delivered. The fair-price signal (FR27) is not. | Seller verification: FR21, FR22, FR23; an account must hold the Vendedor role, granted by an approved identity request, to publish (FR1). Escrow: FR14, FR15, FR16 and the dispute flow FR17-FR19. Trust score displayed on every auction: FR25, FR26. Tests: accounts/tests/, escrow/tests/, analytics/tests/.
+Target group | Bidders (adults 20-45 who buy second-hand goods online and distrust unknown sellers) and private sellers (individuals and small resellers who pay a commission). C2C auctions in Colombia, starting in Medellín. Out of scope: established e-commerce businesses, regulated categories, international shipping. | Achieved in the design of the product; not validated with real users. | Three roles in accounts.User.Role: Comprador (bidder), Vendedor (seller) and Administrador. Interface in Spanish, amounts in COP and time zone America/Bogota by default (bidhaus/settings.py). International shipping was explicitly excluded (FR34). No usability sessions were run with target users (see section 3).
+Needs | Bidders: know whether a private seller is real before paying, get an objective reference for a fair price, and bid knowing the money is released only when they confirm the item. Sellers: be trusted by default through a verified badge and a public reputation. | Mostly achieved. Trust needs of bidders and sellers are covered; the fair-price reference and the seller dashboard are not. | Verified-seller badge on every lot (FR22). Escrow with release only after reception is confirmed (FR15, FR16). Trust score with its six factors shown before bidding (FR25, FR26). Mutual 1-5 star ratings (FR24), with the seller's average shown in the catalogue and in the auction detail and usable as a search filter (FR3). Not delivered: FR27 (fair-price range) and FR28 (seller dashboard).
+Product | A web application (Python + Django) with 15 listed features: publish with photographs, search and filter, bid, bid history, automatic close and notifications, identity submission, verified badge, escrow hold, confirm reception and release funds, disputes, platform commission, fraud-risk score, fair-price range, seller reputation dashboard, and sign-up, log-in and ratings. Planned on Django and PostgreSQL. | Mostly achieved: 13 of the 15 listed features. Fair-price range and seller dashboard were not built. The database is SQLite, not PostgreSQL. | 31 of the 36 functional requirements and both non-functional requirements are developed (table 1.3). Built with Django 6.0.7, Pillow 12.3.0, python-dotenv 1.2.4 and SQLite in WAL mode (requirements.txt). SQLite is used instead, so no database server is needed (README). The repository holds 561 automated tests.
+Business Goals | (1) Keep transactions that end in a fraud dispute under 1 % and publish that number. (2) Earn revenue through a commission per closed auction. (3) Reach enough verified sellers per active category. (4) Increase auctions per bidder per month. | Partially achieved. The mechanisms for all four goals exist, but only the commission can be demonstrated; the other three need real traffic that an academic deployment does not have. | (1) Every sale is an EscrowTransaction and every claim a Dispute, so the rate can be computed; it has not been measured. (2) A commission (5 % by default, BIDHAUS_COMMISSION_PERCENTAGE) is deducted when the funds are released (FR20). (3) Verification workflow in FR21 and FR23. (4) Mis pujas page (FR13) and outbid emails (FR11) bring bidders back; the metric is not measured. Payments are simulated in this academic project.
+
+
+<h3>4. Executive Project Infographic</h3>
+<p><a href="https://claude.ai/chat/bidhaus-infographic.png">BidHaus executive infographic</a></p>
+<h3>5. Limitations and Future Work</h3>
+<h4>Technical limitations</h4>
+<ul>
+<li><strong>SQLite and a single writer.</strong> SQLite serialises every write. Concurrent bids are queued behind an in-process lock (<code>BID_WRITE_LOCK</code>), which meets NFR2 (20 concurrent bidders, 2 seconds) on one server process but does not coordinate several processes or servers.</li>
+<li><strong>Closing depends on a scheduler.</strong> Django has no scheduler of its own, so <code>close_auctions</code> must run from cron. The 30-second tolerance of FR7 holds only while cron runs; an auction past its date is also closed when somebody opens its page.</li>
+<li><strong>Synchronous notifications.</strong> Emails are sent in the same process that registers the bid or closes the auction, so a bid that outbids someone waits for the SMTP server (normally a second or two). A failed send is written to the log.</li>
+<li><strong>External email dependency.</strong> Notifications need a working mailbox and credentials in <code>.env</code> (a Gmail app password by default), so delivery time (FR9 to FR11) depends on a third party.</li>
+<li><strong>Files on the local disk.</strong> Photographs, identity documents and dispute evidence live on the server's file system, which does not scale across several servers.</li>
+<li><strong>Single password hasher.</strong> <code>PBKDF2PasswordHasher</code> is the only configured hasher (NFR1).</li>
+<li><strong>No live updates.</strong> The application has no push mechanism, so a bidder does not receive price changes without asking the server again.</li>
+</ul>
+<h4>Functional limitations</h4>
+<ul>
+<li><strong>Simulated payments.</strong> The escrow is a state machine in the database; no money moves and no payment gateway is integrated. This is deliberate for an academic project, but it is the main distance from a real product.</li>
+<li><strong>Manual identity verification.</strong> An administrator reviews each document by hand; no external identity provider is consulted, which does not scale and depends on the administrator's judgment.</li>
+<li><strong>Trust score calculated once.</strong> The score is computed when the auction is published and is not recalculated, so it does not reflect what happens afterwards (a seller's later sales, new ratings).</li>
+<li><strong>Categories managed by hand.</strong> Categories are created only from the Django admin.</li>
+<li><strong>Spanish and COP only.</strong> The interface language, currency and time zone are fixed for Colombia.</li>
+<li><strong>Out of scope by decision.</strong> International shipping (FR34) and a native mobile application (FR35).</li>
+</ul>
+<h4>Features planned but not completed</h4>
+<ul>
+<li><strong>FR27, Fair-price range.</strong> Would show, from the closing prices of the last 6 months in the same category and condition, whether the current price is fair. Missing: not started; reserved as <em>Could have</em>.</li>
+<li><strong>FR28, Seller reputation dashboard.</strong> Would show sales, average rating, disputes and completion rate to a verified seller. Missing: not started; reserved as <em>Could have</em> for sprint 4 only if time allowed.</li>
+<li><strong>FR29, Automatic proxy bidding.</strong> Would let a bidder set a maximum amount and have the application bid for them. Missing: not started; reserved as <em>Could have</em>.</li>
+</ul>
+<h4>Future enhancements that could increase the value of the system</h4>
+<ul>
+<li><strong>Real payments.</strong> Integrate a payment provider with native escrow support, so that held funds are real.</li>
+<li><strong>Scalable infrastructure.</strong> Move to PostgreSQL, run closing and emails through a task queue, and store files in object storage, which removes the single-writer, scheduler and local-disk limitations.</li>
+<li><strong>Live auctions.</strong> Push price and countdown updates to the browser, and notify bidders in the last minutes.</li>
+<li><strong>Richer analytics.</strong> Recalculate the trust score as the seller's history grows, add the fair-price range and the seller dashboard, and measure the business goals of the Vision Board (fraud-dispute rate under 1 %, verified sellers per category, auctions per bidder).</li>
+<li><strong>Automated identity verification.</strong> Delegate document checks to an identity provider and keep the administrator only for the cases it cannot decide.</li>
+<li><strong>Validated usability.</strong> Run sessions with real bidders and sellers, fix what they find and record it in section 3.</li>
+<li><strong>Mobile experience.</strong> A native application or a progressive web app, since most bidders access from mobile devices.</li>
+</ul></body></html><!--EndFragment-->
+</body>
+</html># Deliverable 4
 
 ### 1. Validation of Product Vision and Course Requirements
 
 #### 1.1 Product Vision Board Validation
+
+Each element of the Product Vision Board defined at the beginning of the project (wiki page *Activities*) is compared with the final state of the application. Note: the fraud-risk score of the original board was renamed **trust score** (shown to users as *Índice de confianza*) at the request of the professor.
+
+| Element | Initial Definition | Achievement Level | Evidence |
+|---|---|---|---|
+| **Vision** | A marketplace for people who buy second-hand, refurbished and collectible items in online auctions. A web application that verifies every seller's identity, holds each payment in escrow until the buyer confirms the item arrived, and shows a data-driven risk indicator on every auction. Unlike general peer-to-peer auction sites, only verified sellers publish, money is released only after buyer confirmation, and transaction data becomes a fraud-risk and **fair-price** signal visible before bidding. | **Mostly achieved.** Verified sellers, escrow and the risk indicator are delivered. The fair-price signal (FR27) is not. | Seller verification: FR21, FR22, FR23; an account must hold the *Vendedor* role, granted by an approved identity request, to publish (FR1). Escrow: FR14, FR15, FR16 and the dispute flow FR17-FR19. Trust score displayed on every auction: FR25, FR26. Tests: `accounts/tests/`, `escrow/tests/`, `analytics/tests/`. |
+| **Target group** | Bidders (adults 20-45 who buy second-hand goods online and distrust unknown sellers) and private sellers (individuals and small resellers who pay a commission). C2C auctions in Colombia, starting in Medellín. Out of scope: established e-commerce businesses, regulated categories, international shipping. | **Achieved in the design of the product; not validated with real users.** | Three roles in `accounts.User.Role`: *Comprador* (bidder), *Vendedor* (seller) and *Administrador*. Interface in Spanish, amounts in COP and time zone `America/Bogota` by default (`bidhaus/settings.py`). International shipping was explicitly excluded (FR34). No usability sessions were run with target users (see section 3). |
+| **Needs** | Bidders: know whether a private seller is real before paying, get an objective reference for a fair price, and bid knowing the money is released only when they confirm the item. Sellers: be trusted by default through a verified badge and a public reputation. | **Mostly achieved.** Trust needs of bidders and sellers are covered; the fair-price reference and the seller dashboard are not. | Verified-seller badge on every lot (FR22). Escrow with release only after reception is confirmed (FR15, FR16). Trust score with its six factors shown before bidding (FR25, FR26). Mutual 1-5 star ratings (FR24), with the seller's average shown in the catalogue and in the auction detail and usable as a search filter (FR3). Not delivered: FR27 (fair-price range) and FR28 (seller dashboard). |
+| **Product** | A web application (Python + Django) with 15 listed features: publish with photographs, search and filter, bid, bid history, automatic close and notifications, identity submission, verified badge, escrow hold, confirm reception and release funds, disputes, platform commission, fraud-risk score, fair-price range, seller reputation dashboard, and sign-up, log-in and ratings. Planned on Django and PostgreSQL. | **Mostly achieved: 13 of the 15 listed features.** Fair-price range and seller dashboard were not built. The database is SQLite, not PostgreSQL. | 31 of the 36 functional requirements and both non-functional requirements are developed (table 1.3). Built with Django 6.0.7, Pillow 12.3.0, python-dotenv 1.2.4 and SQLite in WAL mode (`requirements.txt`). SQLite is used instead, so no database server is needed (README). The repository holds 561 automated tests. |
+| **Business Goals** | (1) Keep transactions that end in a fraud dispute under 1 % and publish that number. (2) Earn revenue through a commission per closed auction. (3) Reach enough verified sellers per active category. (4) Increase auctions per bidder per month. | **Partially achieved.** The mechanisms for all four goals exist, but only the commission can be demonstrated; the other three need real traffic that an academic deployment does not have. | (1) Every sale is an `EscrowTransaction` and every claim a `Dispute`, so the rate can be computed; it has not been measured. (2) A commission (5 % by default, `BIDHAUS_COMMISSION_PERCENTAGE`) is deducted when the funds are released (FR20). (3) Verification workflow in FR21 and FR23. (4) *Mis pujas* page (FR13) and outbid emails (FR11) bring bidders back; the metric is not measured. Payments are simulated in this academic project. |
+
 #### 1.2 Data Analytics Requirement Validation
+
+BidHaus incorporates data analytics through its own `analytics` application, which derives a trust score for every auction from the platform's data, and through the reputation data collected after each completed transaction. Two further analytics features were specified and not built.
+
+| Analytics Feature | Data Used | Insight Generated | Decision Supported |
+|---|---|---|---|
+| **Trust score per auction (FR25, FR26)**: score from 0 to 100, calculated when an auction is published and stored together with the reason behind each point | Seller verification state (30 pts); whether the seller has sold before on BidHaus (20); account older than 30 days (10); number of photographs, three or more (15); description length, 200 characters or more (10); starting price against the average starting price of the same category, not below 40 % of it (15) | How much a specific lot can be trusted, with each of the six factors shown as met or not met on the auction page | A bidder decides whether to bid, and how much to risk, before any money moves. |
+| **Seller average rating (FR24, FR3)** | 1-5 star ratings that buyer and seller give each other after a completed transaction (`reputation.Rating`) | The average rating and the number of ratings of each seller, shown in the catalogue and in the auction detail | A bidder chooses between sellers, or filters the catalogue by a minimum seller rating. |
+| **Fair-price range (FR27)**: *not developed* | Closing prices of the last 6 months in the same category and condition | Would show whether the current price is fair | Would help a bidder decide how high to bid. Reserved as *Could have*. |
+| **Seller reputation dashboard (FR28)**: *not developed* | Sales, average rating, disputes and completion rate of a seller | Would summarise the performance of a verified seller | Would help a seller improve and a bidder judge them. Reserved as *Could have*. |
+
 #### 1.3 Project Requirements
+
+The table lists every requirement of the Software Requirements Specification (Deliverable 1). The sprint is the one in which the requirement was actually implemented and the responsible member is the author of its commits in the repository. No new requirements were added during development.
+
+| Requirement Identifier | Requirement Description | Developed (Yes / No) | Sprint | Responsible Team Member |
+|---|---|---|---|---|
+| FR1 | The BidHaus system shall provide a registered seller with the ability to publish an auction with title, description, condition, category, starting price and closing date within 5 seconds. | Yes | 1 | Cristian Bolaños |
+| FR2 | The BidHaus system shall provide a seller with the ability to upload between 1 and 8 photos of at most 5 MB each per auction within 10 seconds. | Yes | 1 | Cristian Bolaños |
+| FR3 | The BidHaus system shall provide a user with the ability to search auctions by category, price range, condition and seller rating within 3 seconds. | Yes | 1 | Cristian Bolaños |
+| FR4 | The BidHaus system shall display the complete bid history of an auction, ordered from highest to lowest, within 3 seconds. | Yes | 1 | Juan Bedoya |
+| FR5 | The BidHaus system shall provide a registered bidder with the ability to place a bid higher than the current highest bid of an auction within 2 seconds. | Yes | 1 | Juan Bedoya |
+| FR6 | After a bid is registered, the BidHaus system shall update the current price of the auction within 2 seconds. | Yes | 1 | Juan Bedoya |
+| FR7 | As soon as the closing date of an auction is reached, the BidHaus system shall close the auction within 30 seconds. | Yes | 1 | Cristian Bolaños |
+| FR8 | After an auction closes, the BidHaus system shall mark the highest bid as the winning bid within 30 seconds. | Yes | 1 | Cristian Bolaños |
+| FR9 | After an auction closes, the BidHaus system should be able to send a result notification towards the email service of the winning bidder within 2 minutes. | Yes | 2 | Miguel Marín |
+| FR10 | After an auction closes, the BidHaus system should be able to send a result notification towards the email service of the seller within 2 minutes. | Yes | 2 | Miguel Marín |
+| FR11 | The BidHaus system should be able to send an outbid notification towards the email service of the outbid bidder within 1 minute. | Yes | 2 | Miguel Marín |
+| FR12 | The BidHaus system should provide a registered user with the ability to consult all the auctions they have published within 3 seconds. | Yes | 3 | Cristian Bolaños (own-auction detail page: Miguel Marín) |
+| FR13 | The BidHaus system should provide a registered user with the ability to consult all the bids they have placed within 3 seconds. | Yes | 4 | Miguel Marín |
+| FR14 | After an auction closes, the BidHaus system shall retain the payment of the winning bidder in an escrow account within 10 seconds. | Yes | 3 | Cristian Bolaños |
+| FR15 | The BidHaus system shall provide a buyer with the ability to confirm the reception of an item within 3 seconds. | Yes | 3 | Cristian Bolaños |
+| FR16 | After the buyer confirms the reception of an item, the BidHaus system shall release the retained funds towards the account of the seller within 24 hours. | Yes | 3 | Cristian Bolaños |
+| FR17 | The BidHaus system should provide a buyer with the ability to open a dispute for a completed transaction within 10 seconds. | Yes | 4 | Cristian Bolaños |
+| FR18 | The BidHaus system should provide a buyer with the ability to attach up to 5 evidence files to an open dispute within 10 seconds. | Yes | 4 | Cristian Bolaños |
+| FR19 | The BidHaus system should provide an administrator with the ability to resolve each open dispute within 24 hours. | Yes | 4 | Cristian Bolaños |
+| FR20 | As soon as the funds of an auction are released, the BidHaus system should deduct the platform commission from the payment of the seller within 10 seconds. | Yes | 3 | Cristian Bolaños |
+| FR21 | The BidHaus system shall provide a seller with the ability to submit an identity document for verification within 5 seconds. | Yes | 2 | Juan Bedoya |
+| FR22 | The BidHaus system shall display the verified-seller badge on each auction published by a verified seller within 2 seconds. | Yes | 2 | Juan Bedoya |
+| FR23 | The BidHaus system should provide an administrator with the ability to approve or reject each identity-verification request within 5 seconds. | Yes | 2 | Cristian Bolaños |
+| FR24 | After a transaction is completed, the BidHaus system should provide each participant with the ability to rate the counterpart from 1 to 5 stars within 3 seconds. | Yes | 4 | Cristian Bolaños |
+| FR25 | The BidHaus system shall calculate a fraud-risk score between 0 and 100 for each published auction within 1 minute. | Yes | 3 | Juan Bedoya |
+| FR26 | The BidHaus system shall display the fraud-risk score of an auction within 3 seconds. | Yes | 3 | Miguel Marín |
+| FR27 | The BidHaus system could display the fair-price range of an auctioned item, calculated from the closing prices of the last 6 months in the same category and condition, within 3 seconds. | No | - | Could have: reserved for sprint 4 only if time allowed |
+| FR28 | The BidHaus system could provide a verified seller with the ability to consult a dashboard with sales, average rating, disputes and completion rate within 5 seconds. | No | - | Could have: reserved for sprint 4 only if time allowed |
+| FR29 | The BidHaus system could provide a bidder with the ability to define a maximum amount for automatic proxy bidding within 2 seconds. | No | - | Could have: reserved for sprint 4 only if time allowed |
+| FR30 | The BidHaus system should provide a visitor with the ability to create an account with email, password and full name within 5 seconds. | Yes | 2 | Cristian Bolaños |
+| FR31 | The BidHaus system should provide a registered user with the ability to log in with email and password within 3 seconds. | Yes | 2 | Cristian Bolaños |
+| FR32 | The BidHaus system should provide a registered user with the ability to log out within 2 seconds. | Yes | 2 | Cristian Bolaños |
+| FR33 | The BidHaus system should provide a registered user with the ability to reset their password through a recovery link sent to their email within 2 minutes. | Yes | 4 | Juan Bedoya |
+| FR34 | The BidHaus system won't provide a seller with the ability to offer international shipping. | No | - | Won't have (now): excluded from this version by decision |
+| FR35 | The BidHaus system won't provide a user with the ability to operate through a native mobile application. | No | - | Won't have (now): excluded from this version by decision |
+| FR36 | The BidHaus system shall provide an administrator with the ability to approve or reject an auction publication request within 5 seconds. | Yes | 3 | Miguel Marín |
+| NFR1 | The BidHaus system should store all the user passwords hashed according to the OWASP password storage standard. | Yes | 4 | Juan Bedoya |
+| NFR2 | While at least 20 users are placing bids concurrently, the BidHaus system should register each bid within 2 seconds. | Yes | 4 | Miguel Marín |
+
+**Summary:** 31 of 36 functional requirements developed (all 16 *Must* and all 15 *Should*) and 2 of 2 non-functional requirements. FR25 and FR26 keep the wording of the specification (*fraud-risk score*); in the application the score is called *trust score*. The five requirements not developed are the three *Could have* items (FR27, FR28, FR29) and the two *Won't have (now)* items (FR34, FR35).
+
 #### 1.4 Deployment Validation
 
 ### 2. System design
+
 #### 2.1 Deployment View
+
+```mermaid
+flowchart TB
+    subgraph client["«device» Client device (desktop or mobile)"]
+        browser["«execution environment»<br/>Web browser<br/>HTML + CSS"]
+    end
+
+    subgraph server["«device» Application server (Linux)"]
+        subgraph python["«execution environment» Python 3.12+"]
+            app["«artifact» BidHaus web application<br/>Django 6.0.7<br/>accounts, auctions, escrow, reputation, analytics"]
+            pillow["«artifact» Pillow 12.3.0<br/>image validation"]
+            dotenv["«artifact» python-dotenv 1.2.4<br/>reads the .env file"]
+            closer["«artifact» close_auctions<br/>management command"]
+        end
+        cron["«execution environment»<br/>cron, every 30 seconds"]
+        db[("«artifact» db.sqlite3<br/>SQLite, WAL mode")]
+        media["«artifact» media/<br/>auction photographs"]
+        private["«artifact» private-media/<br/>identity documents and dispute evidence"]
+    end
+
+    mail["«external system»<br/>Email service<br/>smtp.gmail.com:587"]
+
+    browser -- "HTTPS" --> app
+    app -- "Django ORM" --> db
+    app -- "file system" --> media
+    app -- "file system" --> private
+    app -- "SMTP over TLS" --> mail
+    cron -- "runs" --> closer
+    closer -- "Django ORM" --> db
+    closer -- "SMTP over TLS" --> mail
+```
+
+| Node | Technology | Version | Role |
+|---|---|---|---|
+| Client device | Any modern web browser | - | Renders the Django templates (HTML and CSS, no JavaScript framework) |
+| Application server | Python | 3.12 or higher | Runs the application; `runserver` in development, `bidhaus/wsgi.py` as the entry point for a WSGI server |
+| Web framework | Django | 6.0.7 | Model-View-Template, with a service layer between views and models |
+| Image library | Pillow | 12.3.0 | Required by `ImageField` for the auction photographs |
+| Configuration | python-dotenv | 1.2.4 | Loads the `.env` file; a real environment variable always wins |
+| Database | SQLite (WAL mode) | bundled with Python | Single file `db.sqlite3` |
+| Scheduler | cron | - | Runs `python manage.py close_auctions` every 30 seconds (FR7 to FR10) |
+| External system | SMTP service (Gmail by default) | - | Result and outbid notifications (FR9, FR10, FR11) |
+
 #### 2.2 Implementation View
 <img width="100%" alt="BidHaus-componentes-sprint4 drawio" src="https://github.com/user-attachments/assets/aafe3092-039a-4251-908e-bcae8e7c5ae8" />
 
 #### 2.3. Data Model
 
+Relational model of the application, as defined in the Django models and migrations (`accounts`, `auctions`, `escrow`, `reputation` and `analytics`). The tables that Django itself creates (sessions, permissions, content types) are omitted.
+
+```mermaid
+erDiagram
+    USER ||--o{ AUCTION : "sells"
+    USER ||--o{ BID : "places"
+    USER ||--o{ VERIFICATION_REQUEST : "submits"
+    USER ||--o{ ESCROW_TRANSACTION : "buys"
+    USER ||--o{ ESCROW_TRANSACTION : "sells"
+    USER ||--o{ RATING : "gives"
+    USER ||--o{ RATING : "receives"
+    CATEGORY ||--o{ AUCTION : "groups"
+    AUCTION ||--o{ PHOTOGRAPH : "has 1 to 8"
+    AUCTION ||--o{ BID : "receives"
+    AUCTION |o--o| BID : "winning bid"
+    AUCTION ||--o| TRUST_SCORE : "is scored by"
+    AUCTION ||--o| ESCROW_TRANSACTION : "originates"
+    ESCROW_TRANSACTION ||--o{ STATE_CHANGE : "records"
+    ESCROW_TRANSACTION ||--o| DISPUTE : "may originate"
+    ESCROW_TRANSACTION ||--o{ RATING : "is rated by"
+    DISPUTE ||--o{ EVIDENCE : "holds up to 5"
+
+    USER {
+        int id PK
+        string email UK
+        string password "hashed"
+        string full_name
+        string role "bidder, seller, administrator"
+        boolean is_verified
+        datetime date_joined
+    }
+    VERIFICATION_REQUEST {
+        int id PK
+        int seller_id FK
+        file identity_document "private storage"
+        string state "pending, approved, rejected"
+        datetime submitted_at
+        int resolved_by_id FK
+        datetime resolved_at
+    }
+    CATEGORY {
+        int id PK
+        string name UK
+    }
+    AUCTION {
+        int id PK
+        int seller_id FK
+        int category_id FK
+        string title
+        text description
+        string condition "new, refurbished, used, for_parts"
+        decimal starting_price
+        decimal current_price
+        datetime closing_date
+        string state "pending, open, closed, rejected"
+        int winning_bid_id FK
+        datetime published_at
+        int resolved_by_id FK
+        datetime resolved_at
+    }
+    PHOTOGRAPH {
+        int id PK
+        int auction_id FK
+        image image
+        int display_order
+    }
+    BID {
+        int id PK
+        int auction_id FK
+        int bidder_id FK
+        decimal amount
+        datetime timestamp "indexed with bidder_id"
+    }
+    TRUST_SCORE {
+        int id PK
+        int auction_id FK "one to one"
+        int score "0 to 100"
+        json factors
+        datetime calculated_at
+    }
+    ESCROW_TRANSACTION {
+        int id PK
+        int auction_id FK "one to one"
+        int buyer_id FK
+        int seller_id FK
+        decimal amount
+        decimal commission
+        string state "held, released, refunded, in_dispute"
+        datetime created_at
+    }
+    STATE_CHANGE {
+        int id PK
+        int transaction_id FK
+        string previous_state
+        string new_state
+        int actor_id FK
+        datetime timestamp
+    }
+    DISPUTE {
+        int id PK
+        int transaction_id FK "one to one"
+        int opened_by_id FK
+        text description
+        string state "open, resolved"
+        text resolution
+        datetime opened_at
+    }
+    EVIDENCE {
+        int id PK
+        int dispute_id FK
+        file file "private storage"
+        datetime attached_at
+    }
+    RATING {
+        int id PK
+        int transaction_id FK
+        int rater_id FK
+        int rated_id FK
+        int score "1 to 5"
+        datetime created_at
+    }
+```
+
+Integrity rules enforced by the model: an auction originates at most one escrow transaction and a transaction at most one dispute (one-to-one relations); a bid can be neither modified nor deleted once registered; an auction has at most one trust score; and a dispute holds at most five evidence files.
+
 ### 3. Usability analysis
+
+No usability validation sessions with potential users were conducted during this project, so there are no user-reported usability issues to record. The table is kept to document that no issue was identified through user testing; it is the starting point for the work described in section 5.
+
+| Usability Issue | Severity (High / Medium / Low) | Improvement implemented |
+|---|---|---|
+| No usability sessions with potential users were held, so no issue was recorded | - | - |
+
 ### 4. Executive Project Infographic
+
+![[BidHaus executive infographic](https://claude.ai/chat/bidhaus-infographic.png)](bidhaus-infographic.png)
+
 ### 5. Limitations and Future Work
+
+#### Technical limitations
+
+- **SQLite and a single writer.** SQLite serialises every write. Concurrent bids are queued behind an in-process lock (`BID_WRITE_LOCK`), which meets NFR2 (20 concurrent bidders, 2 seconds) on one server process but does not coordinate several processes or servers.
+- **Closing depends on a scheduler.** Django has no scheduler of its own, so `close_auctions` must run from cron. The 30-second tolerance of FR7 holds only while cron runs; an auction past its date is also closed when somebody opens its page.
+- **Synchronous notifications.** Emails are sent in the same process that registers the bid or closes the auction, so a bid that outbids someone waits for the SMTP server (normally a second or two). A failed send is written to the log.
+- **External email dependency.** Notifications need a working mailbox and credentials in `.env` (a Gmail app password by default), so delivery time (FR9 to FR11) depends on a third party.
+- **Files on the local disk.** Photographs, identity documents and dispute evidence live on the server's file system, which does not scale across several servers.
+- **Single password hasher.** `PBKDF2PasswordHasher` is the only configured hasher (NFR1).
+- **No live updates.** The application has no push mechanism, so a bidder does not receive price changes without asking the server again.
+
+#### Functional limitations
+
+- **Simulated payments.** The escrow is a state machine in the database; no money moves and no payment gateway is integrated. This is deliberate for an academic project, but it is the main distance from a real product.
+- **Manual identity verification.** An administrator reviews each document by hand; no external identity provider is consulted, which does not scale and depends on the administrator's judgment.
+- **Trust score calculated once.** The score is computed when the auction is published and is not recalculated, so it does not reflect what happens afterwards (a seller's later sales, new ratings).
+- **Categories managed by hand.** Categories are created only from the Django admin.
+- **Spanish and COP only.** The interface language, currency and time zone are fixed for Colombia.
+- **Out of scope by decision.** International shipping (FR34) and a native mobile application (FR35).
+
+#### Features planned but not completed
+
+- **FR27, Fair-price range.** Would show, from the closing prices of the last 6 months in the same category and condition, whether the current price is fair. Missing: not started; reserved as *Could have*.
+- **FR28, Seller reputation dashboard.** Would show sales, average rating, disputes and completion rate to a verified seller. Missing: not started; reserved as *Could have* for sprint 4 only if time allowed.
+- **FR29, Automatic proxy bidding.** Would let a bidder set a maximum amount and have the application bid for them. Missing: not started; reserved as *Could have*.
+
+#### Future enhancements that could increase the value of the system
+
+- **Real payments.** Integrate a payment provider with native escrow support, so that held funds are real.
+- **Scalable infrastructure.** Move to PostgreSQL, run closing and emails through a task queue, and store files in object storage, which removes the single-writer, scheduler and local-disk limitations.
+- **Live auctions.** Push price and countdown updates to the browser, and notify bidders in the last minutes.
+- **Richer analytics.** Recalculate the trust score as the seller's history grows, add the fair-price range and the seller dashboard, and measure the business goals of the Vision Board (fraud-dispute rate under 1 %, verified sellers per category, auctions per bidder).
+- **Automated identity verification.** Delegate document checks to an identity provider and keep the administrator only for the cases it cannot decide.
+- **Validated usability.** Run sessions with real bidders and sellers, fix what they find and record it in section 3.
+- **Mobile experience.** A native application or a progressive web app, since most bidders access from mobile devices.
