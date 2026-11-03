@@ -743,7 +743,7 @@ No usability validation sessions with potential users were conducted during this
  
 ### 4. Executive Project Infographic
  
-<img width="3000" height="3000" alt="image" src="https://github.com/user-attachments/assets/97dc0619-4f96-4a7c-b671-91f3a252c78f" />
+<img width height alt="image" src="https://github.com/user-attachments/assets/97dc0619-4f96-4a7c-b671-91f3a252c78f" />
  
 ### 5. Limitations and Future Work
  
