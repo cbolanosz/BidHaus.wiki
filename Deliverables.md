@@ -556,7 +556,36 @@ The table lists every requirement of the Software Requirements Specification (De
 **Summary:** 31 of 36 functional requirements developed (all 16 *Must* and all 15 *Should*) and 2 of 2 non-functional requirements. FR25 and FR26 keep the wording of the specification (*fraud-risk score*); in the application the score is called *trust score*. The five requirements not developed are the three *Could have* items (FR27, FR28, FR29) and the two *Won't have (now)* items (FR34, FR35).
  
 #### 1.4 Deployment Validation
- 
+  ```mermaid
+flowchart TB
+    subgraph client["«device» Client device (desktop or mobile)"]
+        browser["«execution environment»<br/>Web browser<br/>HTML + CSS"]
+    end
+
+    subgraph ec2["«device» Amazon EC2 t3.micro — Amazon Linux 2023"]
+        subgraph python["«execution environment» Python 3.12"]
+            app["«artifact» BidHaus web application<br/>Django 6.0.7 · manage.py runserver<br/>accounts, auctions, escrow, reputation, analytics"]
+            pillow["«artifact» Pillow 12.3.0<br/>image validation"]
+            dotenv["«artifact» python-dotenv 1.2.4<br/>reads the .env file"]
+            closer["«artifact» close_auctions<br/>management command, run by hand"]
+        end
+        env["«artifact» .env<br/>credentials and public address"]
+        db[("«artifact» db.sqlite3<br/>SQLite, WAL mode")]
+        media["«artifact» media/<br/>auction photographs"]
+        private["«artifact» private-media/<br/>identity documents and dispute evidence"]
+    end
+
+    mail["«external system»<br/>Gmail SMTP<br/>smtp.gmail.com:587, TLS"]
+
+    browser -- "HTTP, port 80" --> app
+    dotenv -- "reads" --> env
+    app -- "Django ORM" --> db
+    app -- "file system" --> media
+    app -- "file system" --> private
+    app -- "SMTP over TLS" --> mail
+    closer -- "Django ORM" --> db
+    closer -- "SMTP over TLS" --> mail
+
 ### 2. System design
  
 #### 2.1 Deployment View
