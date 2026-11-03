@@ -423,3 +423,27 @@ What should we stop doing?
 - Redoing a diagram three times for the same reason. The data diagram was rebuilt because relationships pointed at the wrong rows, then again because the lines overlapped, then again because the components were not legible. Agreeing on the notation and the layout once would have cost less than the three rounds.
 - Assuming that the author of a commit is the only thing Git records. Several commits were pushed with one of us as the author and another as the committer, and GitHub displayed both names, which is exactly what we were trying to avoid.
 
+## Retrospective Sprint 4 - 2026/11/03
+
+### What should we continue to do?
+
+- Implementing one requirement at a time and closing it with a single commit that carries its identifier. Four sprints in, `git log` is still the list of requirements in the order they were delivered.
+- Measuring every requirement against its own validation criterion with a throwaway test: FR17 in 3.1 ms against 10 seconds, FR19 in 3.5 ms against 24 hours, FR24 in 5.2 ms against 3 seconds, FR33 in 38 ms against 2 minutes.
+- Writing a test for every service function. The suite went from 345 to 566 tests.
+- Deciding where a new model belongs by the direction of the dependencies. `Rating` looked like it belonged in `accounts`, but that would have made `accounts` import `escrow`, which already imports it; we created `reputation` on top of the stack instead, and the component diagram still has no cycle.
+- Putting the rules of the specification in the database and not only in the services, so a script that skips the service layer still cannot write a row the specification forbids.
+
+### What should we start doing?
+
+- Deploying at the beginning of the sprint. On the last evening we found that the tutorial installs Python 3.11 while Django 6 needs 3.12, that it never runs `migrate`, and that `DEBUG` left on hides the error pages we built in sprint 3.
+- Keeping the demonstration data in a script in the repository. We rebuilt it by hand four times, and twice reached a review with nothing to show for a requirement that worked.
+- Checking the wiki against the sections of the deliverable template a week before, not the night before. Section 1.4 was empty and five weekly reports were missing, after the previous delivery already took points for that.
+- Re-reading a finished requirement when a new one touches the same data. FR3 had asked for a filter by seller rating since sprint 1 and shipped without it for three sprints, because ratings did not exist until FR24 created them.
+- Looking at what a new state does to pages written before it existed.hat the seller had received the money while it was frozen in a dispute.
+
+### What should we stop doing?
+                                                                                                                                                                    - Arriving at a delivery without the video. Ten points out of a hundrerything we lost on diagrams, corporate image and meetings together.
+- Letting the repository show no work between deliveries. We scored 6 of 12 on the repository of delivery 3 in a sprint where we wrote seven requirements. The work existed; the evidence did not.
+- Assuming a flow is consistent because each of its parts is. Signing up and recovering a password matched an email address ignoring capitalisation; logging in demandedthe exact spelling. Written in different sprints, never read side by s
+- Trusting a link the framework builds for us. The admin linked identity documents through `MEDIA_URL`, where those files are deliberately not served: it looked right, reached nothing, and had it worked it would have handed the file out wg.
+
