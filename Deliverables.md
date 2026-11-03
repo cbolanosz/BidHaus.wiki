@@ -568,7 +568,8 @@ The application is deployed on an Amazon EC2 instance of the AWS Academy Learner
 | **Entry point** | `manage.py runserver 0.0.0.0:80 --insecure` |
 | **Configuration** | `.env` on the instance; the file is not in the repository |
 
-<!-- CAPTURA: navegador con http://34.234.86.62/ y la barra de direcciones visible -->
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/c1d5baa9-a121-4e65-b7c2-53420e8b033a" />
+
 
 The deployed instance runs with `DEBUG` off, so a visitor who reaches an address that
 does not exist sees the error pages of the project and never a traceback. The database
@@ -601,49 +602,7 @@ of the product rather than writing states by hand.
 ### 2. System design
  
 #### 2.1 Deployment View
-
-```mermaid
-flowchart TB
-    subgraph client["«device» Client device (desktop or mobile)"]
-        browser["«execution environment»<br/>Web browser<br/>HTML + CSS"]
-    end
-
-    subgraph ec2["«device» Amazon EC2 t3.micro — Amazon Linux 2023"]
-        subgraph python["«execution environment» Python 3.12"]
-            app["«artifact» BidHaus web application<br/>Django 6.0.7 · manage.py runserver<br/>accounts, auctions, escrow, reputation, analytics"]
-            pillow["«artifact» Pillow 12.3.0<br/>image validation"]
-            dotenv["«artifact» python-dotenv 1.2.4<br/>reads the .env file"]
-            closer["«artifact» close_auctions<br/>management command, run by hand"]
-        end
-        env["«artifact» .env<br/>credentials and public address"]
-        db[("«artifact» db.sqlite3<br/>SQLite, WAL mode")]
-        media["«artifact» media/<br/>auction photographs"]
-        private["«artifact» private-media/<br/>identity documents and dispute evidence"]
-    end
-
-    mail["«external system»<br/>Gmail SMTP<br/>smtp.gmail.com:587, TLS"]
-
-    browser -- "HTTP, port 80" --> app
-    dotenv -- "reads" --> env
-    app -- "Django ORM" --> db
-    app -- "file system" --> media
-    app -- "file system" --> private
-    app -- "SMTP over TLS" --> mail
-    closer -- "Django ORM" --> db
-    closer -- "SMTP over TLS" --> mail
-```
-
-| Node | Technology | Version | Role |
-|---|---|---|---|
-| Client device | Any modern web browser | - | Renders the Django templates (HTML and CSS, no JavaScript framework) |
-| Application server | Amazon EC2 `t3.micro`, Amazon Linux 2023 | - | Hosts the application; 2 vCPU and 1 GiB of memory |
-| Runtime | Python | 3.12 | Runs the application with `manage.py runserver 0.0.0.0:80 --insecure`. A production deployment would use Gunicorn behind Nginx with `bidhaus/wsgi.py`; that is future work |
-| Web framework | Django | 6.0.7 | Model-View-Template, with a service layer between views and models |
-| Image library | Pillow | 12.3.0 | Required by `ImageField` for the auction photographs |
-| Configuration | python-dotenv | 1.2.4 | Loads the `.env` file of the instance; a real environment variable always wins |
-| Database | SQLite (WAL mode) | bundled with Python | Single file `db.sqlite3` on the EBS volume |
-| Scheduler | cron | - | Not configured on this instance. `close_auctions` is run by hand; an expired auction is also closed when somebody opens its page |
-| External system | Gmail SMTP | - | Result, outbid and password-recovery notifications (FR9 to FR11, FR33) |
+<img width="100%" alt="BidHaus-despliegue-sprint4 drawio" src="https://github.com/user-attachments/assets/93cdc138-5f87-4f0e-966f-f9f6a2b921b0" />
 
 #### 2.2 Implementation View
 <img width="100%" alt="BidHaus-componentes-sprint4 drawio" src="https://github.com/user-attachments/assets/aafe3092-039a-4251-908e-bcae8e7c5ae8" />
