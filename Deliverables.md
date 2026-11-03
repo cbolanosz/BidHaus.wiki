@@ -605,6 +605,7 @@ flowchart TB
  
 #### 2.2 Implementation View
 <img width="100%" alt="BidHaus-componentes-sprint4 drawio" src="https://github.com/user-attachments/assets/aafe3092-039a-4251-908e-bcae8e7c5ae8" />
+
 #### 2.3. Data Model
  
 Relational model of the application, as defined in the Django models and migrations (`accounts`, `auctions`, `escrow`, `reputation` and `analytics`). The tables that Django itself creates (sessions, permissions, content types) are omitted.
@@ -742,7 +743,7 @@ No usability validation sessions with potential users were conducted during this
  
 ### 4. Executive Project Infographic
  
-<img width="2480" height="3508" alt="image" src="https://github.com/user-attachments/assets/97dc0619-4f96-4a7c-b671-91f3a252c78f" />
+<img width="2480" height="3000" alt="image" src="https://github.com/user-attachments/assets/97dc0619-4f96-4a7c-b671-91f3a252c78f" />
  
 ### 5. Limitations and Future Work
  
