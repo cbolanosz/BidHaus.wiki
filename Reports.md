@@ -354,6 +354,44 @@ Build the page where a bidder consults all the bids they have placed, and prepar
 **Are there any obstacles in the way?**
 The database we use serialises the writes, so measuring twenty simultaneous bids may show locking errors that do not appear when a single person is bidding. We have to decide how many times a bid is retried before it is reported as failed.
 
+## Weekly 15 - 2026-11-02
+
+### Cristian Bolaños
+
+**What did you do last week?**
+Built the dispute flow end to end: opening a claim over a retained payment, attaching evidence to it, and resolving it as an administrator, which is what finally moves the money one way or the other. Added the mutual rating between the two sides of a completed sale, in a component of its own so that no dependency between modules points backwards. Completed the search filter by seller rating, which the specification had asked for since the first sprint and could not be built until ratings existed. Deployed the application on an Amazon EC2 instance and wrote the deployment validation and the system design of the delivery.
+
+**What are you going to do this week?**
+Present the sprint review with the team, record the video of the delivery, and close the sections of the wiki that are still open: the usability analysis and the weekly reports that are missing.
+
+**Are there any obstacles in the way?**
+The deployment runs over HTTP and not HTTPS, which the specification asks for: a certificate needs a domain name, and the laboratory only gives a public IP that changes every time the instance restarts. Each restart also means updating the configuration of the server and the address written in the wiki.
+
+---
+
+### Juan Bedoya
+
+**What did you do last week?**
+Implemented the recovery of a forgotten password through a link sent by email: the link works once, expires on its own, and the form answers the same whether or not the address belongs to an account, so it cannot be used to find out who is registered. Reviewed how the passwords are stored against the OWASP standard and left the algorithm written down as a decision of the project instead of inheriting it from the framework.
+
+**What are you going to do this week?**
+Test the recovery flow against a real mailbox now that the server sends through a mail provider, and help close the delivery.
+
+**Are there any obstacles in the way?**
+Sending real email needed credentials that cannot live in the repository, so the flow could only be tested against the console until the server had them configured.
+
+---
+
+### Miguel Marín
+
+**What did you do last week?**
+Built the page where a bidder consults every bid they have placed, with an index so that ttabase once per row. Measured the registration of twenty concurrent bids against the twoseconds the performance requirement asks for, and serialised the writers so the measurement holds.
+
+**What are you going to do this week?**
+Support the sprint review and the recording of the video, and review what the performance ication ever runs on more than one process.
+                                                                                                                                                                                                             **Are there any obstacles in the way?**
+The lock that serialises concurrent bids coordinates the threads of a single process. It meets the requirement on the server we deployed, but it would not on an installation with several workers, which is written down as a known limitation.
+
 # Retrospectives
 ## Retrospective Sprint 1 - 2026/08/07
  
