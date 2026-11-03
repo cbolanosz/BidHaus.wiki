@@ -536,7 +536,9 @@ Business Goals | (1) Keep transactions that end in a fraud dispute under 1 % and
 <li><strong>Mobile experience.</strong> A native application or a progressive web app, since most bidders access from mobile devices.</li>
 </ul></body></html><!--EndFragment-->
 </body>
-</html># Deliverable 4
+</html>
+
+# Deliverable 4
 
 ### 1. Validation of Product Vision and Course Requirements
 
